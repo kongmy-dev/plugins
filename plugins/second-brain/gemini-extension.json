@@ -1,6 +1,6 @@
 {
   "name": "second-brain",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Lets your own AI assistant run your business second brain: read new WhatsApp messages into notes and promises, chase what is due, draft replies in your voice and give you a morning check.",
   "mcpServers": {
     "second-brain": {

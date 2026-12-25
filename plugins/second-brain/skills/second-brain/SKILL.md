@@ -55,6 +55,14 @@ When edits or chats point two ways and the rules and owner answers do not settle
 
 Open decisions: at the start of every session and after the main loop, call `owner_questions`. Put each open question to the owner with your own question or choice feature (one question at a time, every option labelled with its example reply, plus room for their own words). Record exactly what they chose with `owner_answer`; never answer for them. For a rules proposal, show each change with its example and offer the full new rules if they ask; option 0 applies them, option 1 keeps the current rules. If they skip, leave it open. The answer then shows in `voice_profile` and every draft.
 
+## Questions about the business
+
+When the owner asks what they charge, promised, agreed or know, look before you answer:
+
+1. Call `notes_search` with one or two key words. Every word must appear, so try fewer words, or the owner's other language, when nothing comes back. A chat summary has the slug `chats/` plus the chat id.
+2. Call `records_query` for rows in a data table, and `commitment_list` for open promises.
+3. Say which note the answer comes from and when it was last updated. If nothing is saved, say so; never fill the gap with a guess.
+
 ## Morning check
 
 1. Call `commitment_list` for open commitments. Use dueBefore for what is due today.
@@ -127,7 +135,7 @@ When the task is an owner correction, work out the single record change it means
 
 - `watch_set` saves a read-only SELECT that the hourly heartbeat runs. Matching rows raise a nudge on the owner's Today screen. Reusing a name replaces the watch.
 - `commitment_set` records a promise or a waiting-for item with a due time. Pass the id to update one. `commitment_close` finishes one.
-- `capture_add` saves a wiki fact or a playbook rule by slug. Reusing a slug overwrites it.
+- `capture_add` saves a wiki fact or a playbook rule by slug. Reusing a slug overwrites the whole note, so read it with `notes_search` first and keep what is still true.
 - `define_table` creates or migrates a data table. Check `records_query` afterwards.
 
 ## Scheduled run
