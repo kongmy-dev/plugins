@@ -1,0 +1,14 @@
+{
+  "plugins": [
+    {
+      "name": "second-brain",
+      "source": "./plugins/second-brain",
+      "description": "Lets your own AI assistant run your business second brain: read new WhatsApp messages into notes and promises, chase what is due, draft replies in your voice and give you a morning check."
+    }
+  ],
+  "name": "kongmy",
+  "description": "Plugins by KONGMY for Claude, ChatGPT and other AI assistants.",
+  "owner": {
+    "name": "KONGMY"
+  }
+}
