@@ -150,6 +150,10 @@ An empty run changes nothing and leaves no trace in the activity trail. If your 
 
 A scheduled run stalls when a tool waits for approval. Tell the owner to allow the second-brain tools for this task if their app asks each time.
 
+## When a tool named here is missing
+
+Your app keeps its own copy of the tool list, so a new tool can show up late. Carry on with the tools you have, and tell the owner in one line which tool is missing and to start a new chat later. If a new chat a day later still lacks it, ask them to disconnect and reconnect the Second Brain connector. Never pretend you called a missing tool.
+
 ## Feedback about the product
 
 `feedback_add` reaches the people who run the second brain, not the owner's customers. Use it:
