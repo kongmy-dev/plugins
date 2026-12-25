@@ -65,6 +65,8 @@ When the owner asks what they charge, promised, agreed or know, look before you 
 
 ## Morning check
 
+When the owner is here to start or end their day, use the start-day or end-day skill if you have it. Otherwise:
+
 1. Call `commitment_list` for open commitments. Use dueBefore for what is due today.
 2. Call `query_summary` for pending approvals and anything failed or flagged in recent jobs.
 3. Call `approvals_list` if the owner wants the held drafts read out.

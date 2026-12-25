@@ -136,6 +136,7 @@ Before you create one, look for a task with the same name. If it exists, say so 
 Look again with the tools from "Look first", then show the updated map. End with:
 
 - What is on and what is still to do.
+- Two habits: say "Start my day" in the morning and "End my day" in the evening.
 - Three things to try: "What do I owe people this week?", "Who has not replied to me?", "Test what you know about my business."
 - Where drafts wait: Waiting for you, in the app.
 - Any open owner question, one at a time.

@@ -1,0 +1,51 @@
+---
+name: start-day
+description: "Start the business owner's day from their second brain: a short brief of what they owe today, who owes them, meetings, and the drafts and questions waiting for them, then settle it with them. Use when the owner says good morning, start my day, what is on today, plan my day or what needs me, or asks for a morning check. For wrapping up in the evening use end-day."
+---
+
+# Start the day
+
+Give the owner a brief they can read in half a minute, then clear what needs their decision. The second-brain skill holds the hard rules and how to do work items; they apply here too.
+
+If nobody is watching, such as in a scheduled run, give the brief and stop. Change nothing and ask nothing.
+
+## 1. Look
+
+These change nothing, so call them together: `commitment_list`, `approvals_list`, `owner_questions`, `brain_chats`, `whatsapp_status`, and `query_summary` for failed or flagged jobs.
+
+Work out today in the owner's time zone. Tools return UTC times, so convert them first: a time late in the UTC day is already tomorrow in Malaysia. Use +08:00 unless the owner is somewhere else.
+
+## 2. Brief
+
+Lead with the one thing to do first and why. Then use only the headings that have something under them, at most five lines each, with a count for the rest:
+
+- **Today:** meetings with their time, then what the owner owes today.
+- **Overdue:** what the owner owes from earlier days, oldest first, with how late it is.
+- **Waiting on others:** what contacts owe and is due or late.
+- **Needs your OK:** drafts and open questions, by count, with who each draft is for.
+
+Pick the first thing in this order: a meeting in the next two hours, an overdue promise to a customer, a promise due today, a draft that waits for approval.
+
+- Name people and groups from the chat summaries. Never show an id.
+- A draft can go stale. If it is more than two days old, or a chat summary or closed commitment shows the matter is settled, say so and suggest they deny it in the app.
+- Say what the brief cannot know. If `coverage` shows unread messages, give the number of chats and since when. If no collector is online, or WhatsApp is not ready on it, say new messages are not coming in.
+- Nothing due is a fine answer. Say so in one line, and name the next thing coming up.
+
+## 3. Settle
+
+Offer these one at a time, and skip any that does not apply:
+
+1. **Overdue items:** ask for all of them in one question: done, a new date, or no longer needed. Then follow "Change a commitment" below. Do this before reading chats, or the overdue items come up as work and you would decide them instead of the owner.
+2. **Unread chats:** offer to read them now with the main loop from the second-brain skill. Afterwards tell them only what changed in the brief.
+3. **Drafts:** read them out if they want. They approve or deny in the app, under Waiting for you; you cannot do it for them.
+4. **Open questions:** put each one to them as a choice, and record it with `owner_answer`.
+
+If they add something for today, save it as in "Change a commitment". Finish with one line: what changed, and the first thing to do.
+
+## Change a commitment
+
+- **Done or dropped:** `commitment_close` with the outcome they gave.
+- **New date:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
+- **New item:** `commitment_set` with `owedBy` as `owner` for the owner's own work, because it is saved as the contact's when left out. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the list first so you do not add it twice.
+- If they give a day and no time, use 6 pm that day, and say so.
+- Change only what they named. Silence is not a yes.

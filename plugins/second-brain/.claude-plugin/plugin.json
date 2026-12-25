@@ -1,7 +1,7 @@
 {
   "name": "second-brain",
   "displayName": "Second Brain",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Lets your own AI assistant run your business second brain: read new WhatsApp messages into notes and promises, chase what is due, draft replies in your voice and give you a morning check.",
   "author": { "name": "KONGMY" }
 }

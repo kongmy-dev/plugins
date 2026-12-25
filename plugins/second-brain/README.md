@@ -6,6 +6,7 @@ What it holds:
 
 - A skill, `second-brain`, with the working instructions.
 - A skill, `onboarding`, that explains how it works, draws a map of your setup, and helps you connect WhatsApp and create the scheduled runs. To start, open a new chat and say “Set up my second brain”.
+- Two skills for every day, `start-day` and `end-day`. Say “Start my day” for a short brief of what needs you, and “End my day” to tick off what is done and move what is not.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.
 
 What it does: your assistant reads new WhatsApp messages that you chose to sync, saves notes and promises, chases what is due and drafts replies. It cannot send messages. Drafts wait for your approval in the app.
