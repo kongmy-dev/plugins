@@ -48,4 +48,6 @@ Call `commitment_list` and `approvals_list`. Close in under 100 words:
 - What tomorrow starts with: anything still overdue, meetings, then the owner's promises due.
 - Drafts that still wait, by count. They approve or deny them in the app, under Waiting for you.
 
+If the owner has a plan at `rhythm/plan`, add today's line to the week's record with `capture_add`, in the form the rhythm skill gives: what was done, what moved, and what got in the way. Read the note with `notes_search` first and keep its lines.
+
 Name people and groups from the chat summaries. Never show an id. If tomorrow is empty, say so and stop. Do not add work to fill it.

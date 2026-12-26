@@ -109,7 +109,7 @@ If a draft waits for approval, read it out and tell them to open Waiting for you
 
 ## Step 5 of 5: let it run by itself
 
-Without a schedule, messages wait until the owner asks. Offer two scheduled tasks and say what each is for. Show the exact lines, and create each one only after a yes.
+Without a schedule, messages wait until the owner asks. Two things run by themselves: the work queue, which reads messages, and the owner's own rhythm, which decides when the brain talks to them. Say what each is for, show the exact lines, and create each task only after a yes.
 
 **Work queue.** Reads new messages and prepares follow-ups.
 
@@ -117,11 +117,10 @@ Without a schedule, messages wait until the owner asks. Offer two scheduled task
 - Schedule: every hour
 - Prompt: Use the second-brain tools. Call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
 
-**Morning check.** Tells the owner what needs them today. Ask what time suits them, and use their time zone.
+**The owner's rhythm.** Use the rhythm skill. It asks five short questions, proposes when their day starts and ends, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, ask what time their day starts and create one daily task at that time:
 
-- Name: second-brain morning check
-- Schedule: every day at the time they choose
-- Prompt: Use the second-brain tools to give me my morning check. Call commitment_list, query_summary, approvals_list, owner_questions and brain_chats. Tell me in under 150 words what I owe today, who owes me, which drafts and questions wait for me, and whether chats are still unread. Change nothing. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+- Name: second-brain start of day
+- Prompt: Use the second-brain tools to start my day. Call commitment_list, query_summary, approvals_list, owner_questions and brain_chats. Tell me in under 150 words what I owe today, who owes me, which drafts and questions wait for me, and whether chats are still unread. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
 
 Before you create one, look for a task with the same name. If it exists, say so and ask to keep or change it.
 
@@ -136,7 +135,7 @@ Before you create one, look for a task with the same name. If it exists, say so 
 Look again with the tools from "Look first", then show the updated map. End with:
 
 - What is on and what is still to do.
-- Two habits: say "Start my day" in the morning and "End my day" in the evening.
+- Two habits: "Start my day" in the morning and "Review my week" at the end of it. "End my day" is there when they want it, and "Change my rhythm" moves any of them.
 - Three things to try: "What do I owe people this week?", "Who has not replied to me?", "Test what you know about my business."
 - Where drafts wait: Waiting for you, in the app.
 - Any open owner question, one at a time.

@@ -1,0 +1,105 @@
+---
+name: rhythm
+description: "Set up and adjust the owner's working rhythm: ask a few fixed questions, propose when their day starts and ends from how they really work, and schedule a start of day and a weekly review, then a midday check or an end of day once the record shows a need. Use when the owner says set up my rhythm, plan my schedule, change my rhythm, move or stop a check-in, or when a midday check runs. To run the review itself use weekly-review."
+---
+
+# Working rhythm
+
+Give the owner a rhythm they keep. Start with two check-ins, the start of day and the weekly review. Add, move or drop one only when their own record gives the reason. The second-brain skill holds the hard rules; they apply here too.
+
+Use plain words: check-in, start of day, review, this week. Do not bring in project-management terms.
+
+## Where it lives
+
+- **The plan:** note `rhythm/plan`, kind playbook. Working days, start and end time, time zone, each check-in that is on with its time, and the one improvement being tried with how they will know it worked and the date to look again.
+- **The week's record:** note `rhythm/week-` plus the Monday of that week, such as `rhythm/week-2026-01-05`, kind wiki, title "Week of 5 January". One line per check-in the owner took part in:
+
+`2026-01-06 | start | chosen: send quote, call supplier | left over from yesterday: 1 | in the way: none`
+
+Read a note with `notes_search` before you save it with `capture_add`, and keep every line that is there: saving replaces the whole note. A check-in counts as kept only when the owner took part. A brief nobody answered gets no line.
+
+## Reading the record
+
+`records_query` answers these from two built-in tables. Use `groupBy` with `aggregates`, and set `limit` to 200.
+
+- **Working days and hours:** table `message_times`, last 28 days, `direction` is sent and `hour` is 4 or more, grouped by `day` and `weekday`, with the MIN and the MAX of `time`. The middle value of the first times is the usual first message, and the same for the last. Below five days, say there is not enough to go on.
+- **The busy point of the day:** `message_times`, `direction` is received and `is_group` is 0, between the usual first and last hour, grouped by `hour` with a COUNT. It is the hour by which half of them have arrived.
+- **How promises went:** table `promises`, `owed_by` is owner and `closed_day` in the period, grouped by `outcome` with a COUNT. Overdue ones have no `closed_day`, so count them on their own.
+- **Days with same-day work:** `promises`, `owed_by` is owner, `same_day` is 1 and `created_day` in the last 14 days, grouped by `created_day`. The number of groups is the number of days.
+
+If `records_query` refuses these, your app still has the old tool list. Ask the owner instead of guessing.
+
+## Set up
+
+Look first, without asking: working days and hours, `notes_search` for `rhythm/plan`, `commitment_list`, and the scheduled tasks in your own scheduler if you can list them. If a plan exists, show it and ask what to change. Do not start over.
+
+Then ask these, one at a time, with your question or choice feature. Always put your proposal first.
+
+1. **"Which days do you work?"** Propose the weekdays they usually sent messages on. Otherwise Monday to Friday.
+2. **"You usually send your first message at [first] and your last at [last]. When should your day start and end?"** Propose the start half an hour before the first message, and the end no later than 7 pm even when messages run later: late messages are a habit to look at, not a finish time to plan for. If there is not enough to go on, propose 9 am to 6 pm and say it is a default.
+3. **"What goes wrong most often?"** Promises slip / Urgent work takes over the day / Work follows me home / I lose track of who is waiting. Save the answer as the first improvement, and agree one small change for it.
+4. **"When do we review the week?"** Propose the last working day, one hour before they finish. It takes 15 minutes.
+5. **"Shall I schedule these two?"** Show both, with days, time and time zone. Create them only after a yes.
+
+If they skip a question, use the proposal and say so. Save the plan, then offer to run the first start of day now with the start-day skill.
+
+Do not offer the midday check or the end of day during setup. If they ask for one, give it to them: it is their day. Say once that two habits are easier to keep than four.
+
+## The scheduled tasks
+
+Before you create one, look for a task with the same name and change that one. A task named "second-brain morning check" is an older start of day: change it too, and never leave both on. Attach the second-brain connector, start a new chat each run, and ask the owner to allow the second-brain tools, or the run stops and waits.
+
+**Start of day**
+
+- Name: second-brain start of day
+- Schedule: working days at the start time
+- Prompt: Start my day with the second-brain tools, and use the start-day skill if you have it. Give me the brief in under 150 words: what I owe today, what is late, who owes me, and what waits for my OK. Then ask which one to three things matter most today. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+
+**Weekly review**
+
+- Name: second-brain weekly review
+- Schedule: the review day and time
+- Prompt: Run my weekly review with the second-brain tools, and use the weekly-review skill if you have it. Show my week in numbers, then ask whether last week's change helped. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+
+**Midday check**, only once it is agreed
+
+- Name: second-brain midday check
+- Schedule: working days at the agreed time
+- Prompt: Run my midday check with the second-brain tools, and use the rhythm skill if you have it. Tell me in under 60 words only what is new since this morning and needs me today. If nothing is, say so in one line. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+
+**End of day**, only once it is agreed
+
+- Name: second-brain end of day
+- Schedule: working days at the end time
+- Prompt: End my day with the second-brain tools, and use the end-day skill if you have it. List what is still open today and ask what is done, what moves and what is dropped. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+
+If you have no scheduler here, give them the lines to paste into an app that has one. After you create or change one, list the tasks to check it.
+
+## The midday check
+
+Under a minute. It protects the morning's choice.
+
+1. Read the week's record for what was chosen today. Call `commitment_list` and `brain_chats`.
+2. Say only what is new since the morning and needs the owner today. If nothing is, say so and stop.
+3. If chats wait to be read, offer to read them with the main loop from the second-brain skill.
+4. If something new must happen today, ask which chosen item moves out. Swap, do not stack. Move it with `commitment_set` as in the start-day skill.
+5. Add the line, with `found: nothing` or `found:` and what it was.
+
+## When the rhythm changes
+
+The weekly review looks at this once a week and offers at most one change. The owner can change anything at any time. Count from the week records and from "Reading the record".
+
+| Change | Offer it when |
+|---|---|
+| Add nothing | Any check-in that is on was kept fewer than 3 of the last 5 times. Fix that first |
+| Move or shorten a check-in | It was kept fewer than 3 of the last 5 times |
+| Drop a check-in | Still under 3 of 5 after it was moved, or a midday check found nothing 5 times in a row |
+| Add a midday check | There were 3 or more days with same-day work. Propose the busy point of the day, at least two hours after the start and before the end |
+| Add an end of day | 3 or more of the last 10 start-of-day lines have something left over from the day before. Propose the end time |
+
+- Wait for two weeks of record before you add anything.
+- If two changes fit, offer the higher one in the table, and leave the other for next week.
+- Say the evidence in one line, such as "On 4 of the last 10 days something urgent landed after your morning plan. Try one check at 2 pm?"
+- After a yes, change the scheduled task and the plan together. After a no, note the date in the plan and do not offer the same change again for four weeks.
+- These numbers are starting points. If the owner says one is wrong for them, save their number in the plan and use that.
+- The built-in tables see only synced chats. If they do not match what the owner says, the owner is right.

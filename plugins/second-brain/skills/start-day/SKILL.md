@@ -11,7 +11,7 @@ If nobody is watching, such as in a scheduled run, give the brief and stop. Chan
 
 ## 1. Look
 
-These change nothing, so call them together: `commitment_list`, `approvals_list`, `owner_questions`, `brain_chats`, `whatsapp_status`, and `query_summary` for failed or flagged jobs.
+These change nothing, so call them together: `commitment_list`, `approvals_list`, `owner_questions`, `brain_chats`, `whatsapp_status`, `notes_search` for `rhythm/`, and `query_summary` for failed or flagged jobs.
 
 Work out today in the owner's time zone. Tools return UTC times, so convert them first: a time late in the UTC day is already tomorrow in Malaysia. Use +08:00 unless the owner is somewhere else.
 
@@ -40,7 +40,15 @@ Offer these one at a time, and skip any that does not apply:
 3. **Drafts:** read them out if they want. They approve or deny in the app, under Waiting for you; you cannot do it for them.
 4. **Open questions:** put each one to them as a choice, and record it with `owner_answer`.
 
-If they add something for today, save it as in "Change a commitment". Finish with one line: what changed, and the first thing to do.
+If they add something for today, save it as in "Change a commitment".
+
+## 4. Choose
+
+Ask which one to three things matter most today, and which goes first. Offer candidates from the brief, those that serve the outcomes set for this week before the rest. More than three is a list, not a choice: ask what can wait.
+
+If the owner has a plan at `rhythm/plan`, add today's line to the week's record, in the form the rhythm skill gives: what was chosen, how many things from yesterday were still undecided when you started, and what got in the way if they said. Read the note first and keep its lines. If there is no plan, offer once to set one up with the rhythm skill, and do not repeat it if they say no.
+
+Finish with one line: what changed, and the first thing to do.
 
 ## Change a commitment
 

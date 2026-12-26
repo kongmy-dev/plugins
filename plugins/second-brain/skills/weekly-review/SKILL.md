@@ -1,0 +1,74 @@
+---
+name: weekly-review
+description: "Review the business owner's week with them: the week in numbers, whether last week's change helped, one thing to improve next, up to three outcomes for next week, and at most one change to their check-ins or one new data table. Use when the owner says weekly review, review my week, how did my week go, or plan next week, or when the weekly review task runs. For one day use start-day or end-day."
+---
+
+# Weekly review
+
+Fifteen minutes, five steps, one improvement. The review is about how the work runs, not a verdict on the owner. The rhythm skill says where the plan and the week's record live and when a check-in changes; the second-brain skill holds the hard rules.
+
+If nobody is watching, give step 1, ask the question in step 2, and stop. Change nothing.
+
+Use plain words, and ask one question at a time.
+
+## 1. The week in numbers
+
+Read how promises went in the last 7 days, as "Reading the record" in the rhythm skill shows. Call `commitment_list`, and `notes_search` for `rhythm/` to read the plan and the last two week records. Say in five lines or fewer:
+
+- Check-ins kept, out of those planned.
+- Their own promises: on time, late, dropped, still overdue.
+- How many of the outcomes set last week were reached.
+- What got in the way more than once, from the record.
+
+Give the number and what it was the week before, if the record has it. If the record is thin, say so. Never fill a gap with a guess.
+
+If there is no plan yet, do this review anyway, then offer the rhythm skill to set one up.
+
+## 2. "Did last week's change help?"
+
+Read the improvement from the plan and how they said they would know. Show what the numbers say, then ask: keep it, adjust it, or drop it. Settle this before anything new. On the first review there is nothing to judge, so skip it.
+
+## 3. "What took more of your time than it should have?"
+
+If the record shows a repeat, offer it as the first option. Agree one thing only:
+
+- the change, small enough to do next week without extra tools,
+- how they will know it worked, as something you can see in the record,
+- the date to look again, usually the next review.
+
+If last week's change is being adjusted, that is the one thing. Do not add a second.
+
+## 4. "What must be true by the end of next week?"
+
+Up to three outcomes. Offer candidates from open promises and what is overdue. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
+
+If they name more than three, ask which three. The rest stay in the list without being chosen.
+
+## 5. At most one change to the system
+
+Look at both, and offer the one with the stronger evidence. Often it is neither: say so and finish.
+
+**A check-in** to add, move or drop: follow "When the rhythm changes" in the rhythm skill.
+
+**A table** for something they keep writing down. Offer it only when all of these are true:
+
+- The same kind of fact, with the same three or more details, appears in at least five entries over two weeks or more. Look through `notes_search`, a few words at a time.
+- The owner has a question a list would answer, such as "which quotes are still open and for how much?"
+- No table in `query_summary` holds it already. If one does, add a column there.
+
+Then:
+
+1. Show the table with five real entries filled in, in plain words, and ask if the columns are right. Create nothing before a yes.
+2. `define_table`, private, with a `description` that says what one row is and what belongs in it: your own later runs use that line to decide what to save. Money is whole sen in a column ending in `_sen`. Dates are text such as 2026-01-05.
+3. Save each entry with `record_save`, and the note's slug or the message id as `sourceRef`. Leave a detail empty when the entry does not state it.
+4. Check with `records_query`: the count and two rows against their notes.
+5. Add one line to each source note saying the list now lives in that table. Keep the rest of the note.
+6. Tell the owner they can see and edit it in the app, under Records. New messages fill it from now on.
+
+A table that worked for two weeks can get a `watch_set`, so rows that need the owner show up on Today. That counts as the one change for that week.
+
+Promises, approvals, messages and deal stages keep their fixed shape: reminders and approvals depend on it. A table sits beside them and can hold the chat id. If nobody has asked a table anything for four weeks, ask whether to stop filling it.
+
+## Finish
+
+Save the plan and the week's record with `capture_add`: the numbers, the decision on last week's change, the new improvement, next week's outcomes and any system change. Read each note first and keep what is there. Close in under 60 words: the one improvement, the outcomes, and when the next check-in is.
