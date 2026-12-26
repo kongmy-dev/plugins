@@ -39,7 +39,7 @@ Offer these one at a time, and skip any that does not apply:
 1. **Risks and overdue items:** ask for all of them in one question: done, a new date, or no longer needed. Then follow "Change a commitment" below. Do this before reading chats, or the overdue items come up as work and you would decide them instead of the owner.
 2. **Unread chats:** offer to read them now with the main loop from the second-brain skill. Afterwards tell them only what changed in the brief.
 3. **Drafts:** read them out if they want. They approve or deny in the app, under Waiting for you; you cannot do it for them.
-4. **Open questions:** put each one to them as a choice, and record it with `owner_answer`.
+4. **Open questions:** put each one to them as a choice, and record it with `owner_answer`. When a saved price or rule is in question, say what is saved and what is new, show the choices, and mark the recommended one with its reason.
 
 If they add something for today, save it as in "Change a commitment".
 

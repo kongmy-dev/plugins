@@ -30,7 +30,7 @@ If nothing is due, say so and go on.
 Ask one question: did they promise anything, or were they promised anything, today that is not in WhatsApp, such as in a call or a meeting?
 
 - **A promise:** `commitment_set` with `owedBy` as `owner` for the owner's own, because it is saved as the contact's when left out. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the full list first so you do not add it twice.
-- **A fact worth keeping,** such as a price or a rule: look with `notes_search`, then save it with `capture_add`. Keep what is still true in a note you update.
+- **A fact worth keeping,** such as a price or a rule: look with `notes_search`, then save it with `capture_add`. Keep what is still true in a note you update. If it differs from what is saved, ask whether it is a new rule or just this once, and change the saved line only for a new rule, with `replaces` set to `owner_said`.
 
 ## 3. Read the day's messages
 
