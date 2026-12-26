@@ -143,7 +143,7 @@ This is the moment it makes sense, so do it live.
 
 1. Say how many chats are waiting to be read, from `coverage` in `brain_chats`, and ask to read one now.
 2. Call `work_next` once and do what its `task` says. The second-brain skill has the detail for each kind of item. Submit it before you go on.
-3. Show what changed in a few lines: who the chat is with, the facts saved, who owes what and by when. Ask if anything is wrong, and fix it with `capture_add`, `commitment_set` or `commitment_close`.
+3. Show what changed in a few lines: who the chat is with, the facts saved, who owes what and by when. Ask if anything is wrong, and fix it with `capture_add` (`replaces` set to `owner_said` when a saved line changes), `commitment_set` or `commitment_close`.
 4. Offer to read the rest now, or leave it for the scheduled run.
 
 If the item was not a chat to read, finish it, say what it was, and call `work_next` again. If nothing is waiting, use `brain_chats` and `commitment_list` to show what is already known about the chat with the most open promises. If they want to see it read again, `digest_replay` puts that chat back in the queue: ask first.
@@ -179,7 +179,7 @@ Show this as three options: the one that fits their messages best, which you rec
 
 - **Voice and topics:** `voice_rules_propose` with the full new rules: about three to six rules that can be checked in a draft, words they never use, and one line for each topic. When they say yes to the words, record it with `owner_answer` as `choice` 0 on the question it returns, and do not ask twice. When they want a change, answer `choice` 1 and propose again. If it says it was already asked, your new rules were not saved: settle the open one first.
 - **Examples:** three to eight of their typical replies to customers with `voice_exemplar_add`, copied exactly, with the id in brackets as `sourceMsgId`.
-- **Priorities:** `capture_add` with the slug `playbook/priorities`, kind playbook, title "What comes first": what wins, in order, what can wait, and why. The start of day and the weekly review use it.
+- **Priorities:** `capture_add` with the slug `playbook/priorities`, kind playbook, title "What comes first": what wins, in order, what can wait, and why. The start of day and the weekly review use it. When they train again, set `replaces` to `owner_said`.
 - Write down how they write, not what you think of them. Leave out health, family and anything private about other people.
 
 End with one line: it keeps learning, because when they change a draft before they send it, it proposes new rules by itself. Working hours and news come in the next step.
