@@ -131,9 +131,21 @@ Recommend three to five business chats where promises are made: a customer, a su
 - If chats already sync, get their names with `whatsapp_chats` and `synced` true, show the list, and ask to keep or change it. Do the same after the owner picks chats themselves: you confirm the list, they do not.
 - If they name one, find it with `whatsapp_chats` and `query`, confirm the match, and turn it on with `whatsapp_sync_set`. When more than one collector is connected, pass a `browserId` from the chat's `foundOn`, or from `syncedOn` to turn it off.
 - They can also tick chats themselves: in the Mac app's panel, or under Add chats in the extension.
-- Do not offer all chats. If they ask, say that it includes personal ones, and get a yes first.
+- Offer every chat only when they have too many customers to pick, or ask for it. Follow the next part.
 
-Older messages: the Mac app brings up to 500 messages or 90 days of each chat by itself. The Chrome extension brings only what WhatsApp Web has loaded. Offer `whatsapp_history_load` for more, up to 90 days, and warn that it takes over the WhatsApp tab while it runs.
+**Too many chats to pick: read every chat**
+
+1. The chat list from `view_show` has a "Read every chat instead" button that shows the size, lets them leave chats out, and turns it on. Point them to it. When they say they chose it, check with `whatsapp_status` and go on. Without a picture, do steps 2 to 4 in the chat.
+2. Get the size with `whatsapp_chats` and `activeDays` 7, then 14, then 30. Offer the three as choices, each with its chats, messages and time, and recommend one. The time is `readingRounds` times one to two minutes of their AI's work, on their own AI plan. Recommend 7 days when 30 needs more than about 60 rounds: older messages can follow later. If `chatsNotCounted` is above 0, say that the real number is higher and unknown.
+3. Say it plainly: it includes personal chats, and it keeps reading every new message in every chat until they turn it off. Then ask what to leave out: groups or not, and chats by name. Look through the names yourself and suggest the ones that look like family, friends or private matters.
+4. After a clear yes, call `whatsapp_sync_set` once with `allChats` true, `days`, `groups`, and the chats to leave out in `off`. Use one collector, the Mac app if they have it, because it has all messages at hand.
+5. With the Chrome extension only, older messages must be loaded chat by chat, about a minute each, with the WhatsApp tab in front. Offer `whatsapp_history_load` without `chatIds` and with the same `days`: it loads the next 50 active chats and skips unread ones. Ask before each run, and spread the runs over days.
+6. Reading takes time. Customers they reply to are read first, groups last. Read a few now, then leave the rest to the hourly run, and say how many are left from `coverage` in `brain_chats`.
+7. When you meet a chat that turns out to be personal, collect it, and at the end ask once whether to leave those out.
+
+To stop, use `whatsapp_sync_set` with `allChats` false: only the chats they picked one by one keep syncing. What was already read stays.
+
+Older messages of picked chats: the Mac app brings up to 500 messages or 90 days of each chat by itself. The Chrome extension brings only what WhatsApp Web has loaded. Offer `whatsapp_history_load` for more, up to 90 days, and warn that it takes over the WhatsApp tab while it runs.
 
 Check with `whatsapp_status` and `brain_chats` that the chats and their messages have arrived.
 
