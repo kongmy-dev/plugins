@@ -50,34 +50,36 @@ If none is online, ask which computer they use WhatsApp on, and recommend one co
 
 | Computer | Collector | Good to know |
 |---|---|---|
-| Mac with macOS 14.4 or newer | Mac app | Reads the WhatsApp Mac app. No browser tab to keep open |
-| Windows, or an older Mac | Chrome extension | Reads WhatsApp Web. Chrome and the WhatsApp tab must stay open |
+| Mac with an Apple chip (M1 or newer) and macOS 14.4 or newer | Mac app | Reads the WhatsApp Mac app. No browser tab to keep open |
+| Windows, or any other Mac | Chrome extension | Reads WhatsApp Web. Chrome and the WhatsApp tab must stay open |
 
 One is enough. Two are fine, because the same message is kept once. A phone alone is not enough: the collector runs on a computer.
 
-There is no public download yet. If they do not have the file, tell them to ask the person who invited them for it, and wait. Do not search the web for it.
+They download it from the Second Brain app: open Today, choose Connect WhatsApp, and pick their computer. They sign in there with the same email and code. That page has the full steps and shows when the collector is online. Give them its web address: it is the address of this connector without `/mcp`, plus `/connect-whatsapp`. If you cannot see that address, tell them to open the app where they signed in. Never send them to another site for the file.
+
+Both are test builds, so warn them first: macOS blocks the Mac app until they choose Open Anyway, and Chrome needs Developer mode for the extension.
 
 **Mac app**
 
 1. Install the WhatsApp Mac app and sign in to it.
-2. Open Second Brain. It sits in the menu bar, as a brain icon.
+2. Download Second Brain, drag it into Applications and open it. macOS blocks it the first time: choose Done, then System Settings, Privacy & Security, Open Anyway. It sits in the menu bar, as a brain icon.
 3. Choose Sign in with browser, and sign in with the same email and code.
 4. Choose Open System Settings, and drag Second Brain into the Full Disk Access list. It needs this to read WhatsApp's files. If it does not notice, choose Restart Second Brain.
 5. Turn on Open at login.
 
 **Chrome extension**
 
-1. Unzip the folder and keep it somewhere it will not be moved or deleted.
-2. In Chrome, open Extensions, turn on Developer mode, choose Load unpacked, and pick the folder.
+1. Download it, unzip it, and keep the folder somewhere it will not be moved or deleted.
+2. In Chrome, open Extensions, turn on Developer mode and leave it on, choose Load unpacked, and pick the folder.
 3. Open WhatsApp Web and sign in with the phone.
-4. Open the Second Brain extension and choose Sign in to connect. Use the same email and code.
+4. Open the Second Brain companion extension and choose Sign in to connect. Use the same email and code.
 
 Give these one or two at a time. Then call `whatsapp_status` again. A new collector shows up within seconds. If it does not:
 
 - **Not listed:** it is not signed in, or it is signed in to another account.
 - **Listed but offline:** the computer is asleep, or the app or Chrome is closed.
 - **WhatsApp not ready:** WhatsApp is not open or not signed in on that computer. Read out `readError` if there is one.
-- **Outdated:** it normally updates itself within about 5 minutes.
+- **Outdated:** the Mac app updates itself within about 5 minutes. For the extension, send them to Update it later on the Connect WhatsApp page.
 
 The sign-in lasts 180 days. After that they choose Sign in again.
 
