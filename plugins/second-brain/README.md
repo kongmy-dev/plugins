@@ -5,7 +5,7 @@ Connects your own AI assistant to your business second brain, and teaches it how
 What it holds:
 
 - A skill, `second-brain`, with the working instructions.
-- A skill, `onboarding`, that explains how it works, draws a map of your setup, and helps you connect WhatsApp and create the scheduled runs. To start, open a new chat and say “Set up my second brain”.
+- A skill, `onboarding`, that explains how it works, shows your setup as a live picture, helps you connect WhatsApp, learns how you write and what comes first for you, and creates the scheduled runs. To start, open a new chat and say “Set up my second brain”.
 - Two skills for your working rhythm. `rhythm` asks a few questions and schedules a start of day and a weekly review; `weekly-review` looks back on the week, picks one thing to improve, and adds a check-in or a data table only when your record shows a need. Say “Set up my rhythm”.
 - Two skills for every day, `start-day` and `end-day`. Say “Start my day” for a short brief of what needs you, and “End my day” to tick off what is done and move what is not.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.

@@ -11,7 +11,7 @@ In a scheduled run the owner reads this later. Give the brief, end with the ques
 
 ## 1. Look
 
-These change nothing, so call them together: `commitment_list`, `approvals_list`, `owner_questions`, `brain_chats`, `whatsapp_status`, `notes_search` for `rhythm/`, and `query_summary` for failed or flagged jobs.
+These change nothing, so call them together: `commitment_list`, `approvals_list`, `owner_questions`, `brain_chats`, `whatsapp_status`, `notes_search` for `rhythm/` and for `playbook/priorities`, and `query_summary` for failed or flagged jobs.
 
 Work out today in the owner's time zone. Tools return UTC times, so convert them first: a time late in the UTC day is already tomorrow in Malaysia. Use +08:00 unless the owner is somewhere else.
 
@@ -25,7 +25,7 @@ Lead with the one thing to do first and why. Then use only the headings that hav
 - **Waiting on others:** what contacts owe and is due or late.
 - **Needs your OK:** drafts and open questions, by count, with who each draft is for.
 
-Pick the first thing in this order: a risk of a break-in or payment fraud, a meeting in the next two hours, an overdue promise to a customer, any other risk, a promise due today, a draft that waits for approval.
+Pick the first thing in this order: a risk of a break-in or payment fraud, a meeting in the next two hours, an overdue promise to a customer, any other risk, a promise due today, a draft that waits for approval. When two are equal, the owner's own order in `playbook/priorities` decides, if they saved one.
 
 - Name people and groups from the chat summaries. Never show an id.
 - A draft can go stale. If it is more than two days old, or a chat summary or closed commitment shows the matter is settled, say so and suggest they deny it in the app.

@@ -13,7 +13,7 @@ Use plain words, and ask one question at a time.
 
 ## 1. The week in numbers, and the news
 
-Read how promises went in the last 7 days, as "Reading the record" in the rhythm skill shows. Call `commitment_list`, and `notes_search` for `rhythm/` to read the plan and the last two week records. Say in five lines or fewer:
+Read how promises went in the last 7 days, as "Reading the record" in the rhythm skill shows. Call `commitment_list`, and `notes_search` for `rhythm/` to read the plan and the last two week records, and for `playbook/priorities`. Say in five lines or fewer:
 
 - Check-ins kept, out of those planned since each one started.
 - Their own promises: on time, moved, late, dropped, still overdue.
@@ -42,7 +42,7 @@ If last week's change is being adjusted, that is the one thing. Do not add a sec
 
 ## 4. "What must be true by the end of next week?"
 
-Up to three outcomes. Offer candidates from open promises, open risks, what is overdue, and news that needs a step from them. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
+Up to three outcomes. Offer candidates from open promises, open risks, what is overdue, and news that needs a step from them. If `playbook/priorities` is saved, put them in the owner's own order. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
 
 If they name more than three, ask which three. The rest stay in the list without being chosen.
 
