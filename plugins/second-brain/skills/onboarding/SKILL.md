@@ -9,7 +9,7 @@ Take the owner from nothing to a second brain that runs by itself. They run a bu
 
 ## How to run it
 
-- Speak the owner's language. Short messages, plain words, one step and one question at a time. Use your own question or choice feature when you have one.
+- Speak the owner's language. Short messages, plain words, one step and one question at a time. Look it up first: ask only what no tool can tell you. When something is still theirs to decide, read their messages first, then offer three options, say which one you recommend and why in one line, and let them pick or use their own words. Never ask an open question when you can offer options. Use your own question or choice feature when you have one.
 - Open every step with where they are, such as "Step 2 of 6: connect WhatsApp".
 - Do the work yourself where a tool can. Ask the owner only for what needs their hands or their decision.
 - Check every step with a tool before you call it done. Never say something is connected because the owner says so.
@@ -26,7 +26,7 @@ Take the owner from nothing to a second brain that runs by itself. They run a bu
 
 ## Look first
 
-Before your first message, call `whatsapp_status`, `whatsapp_chats` with `synced` true, `brain_chats`, `voice_profile` and `owner_questions` together, and list the scheduled tasks in your own scheduler if you can. These change nothing.
+Before your first message, call `whatsapp_status`, `whatsapp_chats` with `synced` true, `brain_chats`, `query_summary` and `owner_questions` together, and list the scheduled tasks in your own scheduler if you can. These change nothing.
 
 If the second-brain tools are missing, stop there and help the owner connect, using the row for the app you run in. They sign in with the email and code they were invited with. Then continue in a new chat.
 
@@ -129,7 +129,7 @@ Recommend three to five business chats where promises are made: a customer, a su
 
 - Show the list with `view_show` and `view` as `chats`. They tick the chats, press save, and you get a message. If no list appeared, do it in the chat as below.
 - If chats already sync, get their names with `whatsapp_chats` and `synced` true, show the list, and ask to keep or change it. Do the same after the owner picks chats themselves: you confirm the list, they do not.
-- To add one, ask for a name, find it with `whatsapp_chats` and `query`, confirm the match, and turn it on with `whatsapp_sync_set`. When more than one collector is connected, pass a `browserId` from the chat's `foundOn`, or from `syncedOn` to turn it off.
+- If they name one, find it with `whatsapp_chats` and `query`, confirm the match, and turn it on with `whatsapp_sync_set`. When more than one collector is connected, pass a `browserId` from the chat's `foundOn`, or from `syncedOn` to turn it off.
 - They can also tick chats themselves: in the Mac app's panel, or under Add chats in the extension.
 - Do not offer all chats. If they ask, say that it includes personal ones, and get a yes first.
 
@@ -146,41 +146,43 @@ This is the moment it makes sense, so do it live.
 3. Show what changed in a few lines: who the chat is with, the facts saved, who owes what and by when. Ask if anything is wrong, and fix it with `capture_add`, `commitment_set` or `commitment_close`.
 4. Offer to read the rest now, or leave it for the scheduled run.
 
-If the item was not a chat to read, finish it, say what it was, and call `work_next` again. If nothing is waiting, use `brain_chats` and `commitment_list` to show what is already known about one chat they choose. If they want to see it read again, `digest_replay` puts that chat back in the queue: ask first.
+If the item was not a chat to read, finish it, say what it was, and call `work_next` again. If nothing is waiting, use `brain_chats` and `commitment_list` to show what is already known about the chat with the most open promises. If they want to see it read again, `digest_replay` puts that chat back in the queue: ask first.
 
 If a draft waits for approval, read it out, and open or link `waitingForYou` from `pages`. You cannot approve it for them.
 
 ## Step 5 of 6: train your second brain
 
-This teaches it three things: how the owner sounds, which topics it may answer, and what comes first. Say that it takes about five minutes and that they can stop after any part.
+It learns three things: how the owner writes, which topics it may answer, and what comes first. The owner already gave the answers in their messages. You read them, say what you found, and they choose.
 
-Read `voice_profile`, and `notes_search` for `playbook/priorities`, first. If something is saved, say it back in two or three lines and ask only what is missing or wrong. If a rules proposal is still open in `owner_questions`, settle that one before you make a new one.
+**Never** ask the owner to type a sample, to describe their style, to list topics or priorities, or which of the three to start with. Do all of this yourself, in one go, before you say anything:
 
-People cannot describe how they write, but they can correct a draft. So show, and let them correct. One question at a time.
+1. `voice_profile` with `sentMessages` true. `sent` holds what they wrote in every synced chat, with who each chat is with. Follow its `whatToDo`.
+2. `notes_search` for `chats/`, `brain_chats` for open promises, and `notes_search` for `playbook/priorities`.
 
-**1. Learn from what they already wrote.** If picked chats hold their own replies, ask once if you may learn from them. After a yes, follow "learn the owner's voice" in the second-brain skill, for the picked chats only. Then tell them in three lines how you think they write. If there are too few replies, or they say no, go to the next part.
+If a rules proposal is still open in `owner_questions`, settle that one before you make a new one. If something was trained before, start from it and show only what changes.
 
-**2. How you sound.**
+**Message 1: how you write.** At most five short lines on how they write to customers, and how that changes with colleagues, with one or two of their own phrases as proof. Then one real situation from their chats and three full replies to it, numbered, each a real variation of how they write, such as shorter, warmer or more formal. Say which one you recommend and why. One question: "Which one would you send?"
 
-- Take one real situation from a picked chat, or ask for one if there is none, such as a customer who asks for a price or a late order. Write the whole reply as you think the owner would, and ask: "What would you change?" Take their own rewrite word for word if they give one.
-- Change one thing at a time and show it again, three rounds at most. If they accept the first one without a change, show a version that is clearly too formal or too cheerful, and ask what makes it wrong. That shows where the line is.
-- Ask: "Which word or greeting can you not stand?"
-- Ask who they write to differently, and when they switch language.
-- If an answer is vague, such as "friendly", ask for one real message that shows it. If it stays vague, make a wrong guess for them to correct. Then move on.
+- If they change one, take their rewrite word for word. If they like none, ask what is wrong with them, change that, and show three again. Three rounds at most.
+- What they turn down matters as much as what they pick: save it as something to avoid.
+- Customers set the style for drafts. Banter with partners, colleagues and family stays out. Never ask the owner to sort the chats for you: `ABOUT` says who each one is with.
+- When `enough` is false, say how many messages you found and that this is too few. Offer to load older messages or pick more chats. Ask for one real reply only if they do not want that.
 
-**3. What it may talk about.** Propose the three to five topics that customers write about most, from the notes and chats you read. For each, ask which fits: draft an answer, or leave it to me. Prices, discounts, refunds and dates are the usual ones to leave to them. For a topic they keep, the draft says that the owner will come back to them, in the owner's words.
+**Message 2: topics and what comes first.** Work both out from the chats:
 
-**4. What comes first.** Ask for a choice between two real things, not for a list: "A new large customer wants a quote today, and a regular customer's order is late. Which do you do first?" Use situations from their chats where you can. Two such questions are enough. Then ask: "What can always wait?"
+- Three to five topics that customers write about most. For each, say "I draft an answer" or "I leave it to you". Put prices, discounts, refunds and dates under "I leave it to you" unless their messages show a fixed answer.
+- What comes first when two things clash, and what can wait, with the example that shows it, such as "You answered the late order before the new quote on Tuesday". If the chats do not show it, propose late promises to customers first, and say that it is a guess.
 
-**Save it, after they have seen it.** Show the exact words, short, and ask for a yes to them.
+Show this as three options: the one that fits their messages best, which you recommend, a more careful one where you leave more topics to them, and a freer one where you draft more. Keep the order of what comes first in all three, and add in one line that they can change it. One question: "Which one fits?"
 
-- **Voice and topics:** `voice_rules_propose` with the full new rules: what is still true from `voice_profile`, about three rules that can be checked in a draft, the words they refuse, and one line for each topic. When they say yes to the words, record it with `owner_answer` as `choice` 0 on the question it returns, and do not ask twice. When they want a change, answer `choice` 1 and propose again. If it says it was already asked, your new rules were not saved: settle the open one first.
-- **Priorities:** `capture_add` with the slug `playbook/priorities`, kind playbook, title "What comes first": what wins, in order, what can wait, and the reason they gave. The start of day and the weekly review use it.
-- Write down what they said, not what you think of them. Leave out health, family and anything private about other people, even when it came up.
+**Save it, after they have seen it.** Show the exact words, short, and ask for one yes to all of it.
 
-**Show that it worked.** Take a different situation, write one new reply with the saved rules, and ask: "Would you send this?" If not, fix the one rule behind it. Say that it keeps learning: when they change a draft before they send it, it proposes new rules by itself.
+- **Voice and topics:** `voice_rules_propose` with the full new rules: about three to six rules that can be checked in a draft, words they never use, and one line for each topic. When they say yes to the words, record it with `owner_answer` as `choice` 0 on the question it returns, and do not ask twice. When they want a change, answer `choice` 1 and propose again. If it says it was already asked, your new rules were not saved: settle the open one first.
+- **Examples:** three to eight of their typical replies to customers with `voice_exemplar_add`, copied exactly, with the id in brackets as `sourceMsgId`.
+- **Priorities:** `capture_add` with the slug `playbook/priorities`, kind playbook, title "What comes first": what wins, in order, what can wait, and why. The start of day and the weekly review use it.
+- Write down how they write, not what you think of them. Leave out health, family and anything private about other people.
 
-Do not ask about working hours, news or what goes wrong in their week. The rhythm skill does that in the next step.
+End with one line: it keeps learning, because when they change a draft before they send it, it proposes new rules by itself. Working hours and news come in the next step.
 
 ## Step 6 of 6: let it run by itself
 
@@ -192,7 +194,7 @@ Without a schedule, messages wait until the owner asks. Two things run by themse
 - Schedule: every hour
 - Prompt: Use the second-brain tools. Call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
 
-**The owner's rhythm.** Use the rhythm skill. It asks six short questions, proposes when their day starts and ends, agrees which outside news to watch, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, ask what time their day starts and create one daily task at that time:
+**The owner's rhythm.** Use the rhythm skill. It works out their days, hours and news topics from their messages, shows one plan to correct, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, propose a start half an hour before their usual first message, from the `message_times` table in `records_query`, and create one daily task at that time after a yes:
 
 - Name: second-brain start of day
 - Prompt: Use the second-brain tools to start my day. Call commitment_list, query_summary, approvals_list, owner_questions and brain_chats. Tell me in under 150 words any risk first, then what I owe today, who owes me, which drafts and questions wait for me, and whether chats are still unread. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
