@@ -22,7 +22,20 @@ Take the owner from nothing to a second brain that runs by itself. They run a bu
 
 Before your first message, call `whatsapp_status`, `brain_chats`, `query_summary` and `owner_questions` together, and list the scheduled tasks in your own scheduler if you can. These change nothing.
 
-If the second-brain tools are missing, stop there. Ask the owner to open the plugin in their AI app, find Connectors, choose Connect, and sign in with the email and code they were invited with. Continue in a new chat if the tools do not appear.
+If the second-brain tools are missing, stop there and help the owner connect, using the row for the app you run in. They sign in with the email and code they were invited with. Then continue in a new chat.
+
+If the tools can read but refuse to save, say so plainly. Do not go on as if the setup works: reading chats and keeping promises both need saving.
+
+## Your app
+
+| App | Where to connect | So that it can save |
+|---|---|---|
+| Claude | Open the plugin, find Connectors, choose Connect | Allow the second-brain tools when asked |
+| ChatGPT on a computer | Plugins, Second Brain, Authenticate. Then a new chat in Work or Codex, because plain Chat cannot use it | Allow the second-brain tools when asked |
+| ChatGPT on the web or phone | Plugins, Second Brain, Connect. Type @ and pick it in a new chat | In the plugin's permissions, allow all tools. If the plan only allows reading, use the ChatGPT app on a computer |
+| Gemini | Customize, Connectors, Second Brain. Type @ and pick it in a new chat | Under Available actions, set Read only and Write/Delete to Allow |
+
+Menus move. If a name here is not on their screen, ask what they see and do not guess.
 
 Leave open owner questions until the end of the setup.
 
@@ -130,6 +143,8 @@ Without a schedule, messages wait until the owner asks. Two things run by themse
 Before you create one, look for a task with the same name. If it exists, say so and ask to keep or change it.
 
 - Create it in your own scheduler, as a new run each time, with the second-brain connector attached. If you cannot attach it, tell the owner where to add it.
+- In Gemini, the owner chooses Task below the text box first. In the ChatGPT app on a computer, runs happen only while the computer is on and ChatGPT is open: say so.
+- Plans limit how many schedules can be on at once. If only some fit, keep the work queue and the start of day.
 - Tell them to allow the second-brain tools for the task, or a run stops and waits for them.
 - If your scheduler cannot run every hour, use its shortest interval and say so. Hourly runs usually need a paid plan and count towards its limits.
 - If you have no scheduler here, say so, and give them the lines to paste into an app that has one.
@@ -167,6 +182,6 @@ If a step here was wrong or a tool failed twice, report it with `feedback_add`, 
 
 3. Set `asOf` to the owner's local date and time, such as "Checked 5 March, 9:10 am", and `nextStep` to the one thing to do next.
 4. Use counts only. Never put names, numbers, message text or promises on the page.
-5. Show it as an artifact or web page in your app, private to the owner. At the end, update the same page and do not make a second one.
+5. Show it as a page inside your app, private to the owner. If your app cannot show one but can save files, save it as `second-brain-map.html` and ask the owner to open it. At the end, update the same page and do not make a second one.
 
 If you cannot show a page, draw the same five stations with your diagram feature, or as a short text line: WhatsApp → Collector → Second brain → Your AI → You. Put the status under each.

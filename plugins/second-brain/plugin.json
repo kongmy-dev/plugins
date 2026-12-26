@@ -1,9 +1,30 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "second-brain",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "description": "Lets your own AI assistant run your business second brain: read new WhatsApp messages into notes and promises, chase what is due, draft replies in your voice and give you a morning check.",
   "author": {
     "name": "KONGMY"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/onboarding/SKILL.md",
+      "interface": {
+        "displayName": "Second Brain",
+        "shortDescription": "Run your business memory",
+        "longDescription": "Lets your own AI assistant run your business second brain: read new WhatsApp messages into notes and promises, chase what is due, draft replies in your voice and give you a morning check.",
+        "developerName": "KONGMY",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Set up my second brain with me, step by step.",
+          "Start my day.",
+          "What do I owe people this week?"
+        ]
+      }
+    }
   }
 }

@@ -16,4 +16,8 @@ What it sends: when a tool runs, your assistant's provider sees the business dat
 
 To install it, open Set up your AI in the Second Brain app and follow the steps for your assistant.
 
-New versions normally reach Claude by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, and sync the marketplace you installed this from.
+## New versions
+
+- **Claude:** they normally arrive by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, and sync the marketplace you installed this from.
+- **ChatGPT on a computer:** restart the app. If yours has not arrived, open Settings, then Plugins, then Marketplace, and choose Upgrade.
+- **Gemini, and any plugin added from a file:** download the file again from Set up your AI and replace the old one.
