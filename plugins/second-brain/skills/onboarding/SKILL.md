@@ -220,6 +220,7 @@ Look again with the tools from "Look first", then show the picture once more wit
 - Three things to try: "What do I owe people this week?", "Who has not replied to me?", "Test what you know about my business."
 - Where drafts wait: Waiting for you, in the app.
 - Any open owner question, one at a time.
+- One line on what comes next: from tomorrow you sometimes offer one short choice about how they work, three a week at most, worked out from their own record. They can say "not now" or "stop asking" any time. The learn-me skill does this, so ask none of it today.
 
 If they skipped the training, say once that they can start it at any time with "Train my second brain".
 

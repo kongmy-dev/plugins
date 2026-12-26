@@ -42,7 +42,7 @@ If last week's change is being adjusted, that is the one thing. Do not add a sec
 
 ## 4. "What must be true by the end of next week?"
 
-Up to three outcomes. Offer candidates from open promises, open risks, what is overdue, and news that needs a step from them. If `playbook/priorities` is saved, put them in the owner's own order. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
+Up to three outcomes. Offer candidates from open promises, open risks, what is overdue, and news that needs a step from them. If `playbook/priorities` is saved, put them in the owner's own order. If `rhythm/about-me` says what they aim for or which work they would rather not take, use it to choose the candidates. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
 
 If they name more than three, ask which three. The rest stay in the list without being chosen.
 
@@ -73,4 +73,4 @@ Promises, approvals, messages and deal stages keep their fixed shape: reminders 
 
 ## Finish
 
-Save the plan and the week's record with `capture_add`: the numbers, the decision on last week's change, the new improvement, next week's outcomes, the news you told them and any system change. If no topic brought anything they used in four weeks, ask which to swap. Read each note first and keep what is there. Close in under 60 words: the one improvement, the outcomes, and when the next check-in is.
+Save the plan and the week's record with `capture_add`: the numbers, the decision on last week's change, the new improvement, next week's outcomes, the news you told them and any system change. If no topic brought anything they used in four weeks, ask which to swap. Read each note first and keep what is there. Close in under 60 words: the one improvement, the outcomes, and when the next check-in is. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
