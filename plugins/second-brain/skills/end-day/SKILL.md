@@ -7,7 +7,7 @@ description: "End the business owner's day with their second brain: tick off wha
 
 Leave nothing open that is finished, nothing overdue without a new date, and nothing important only in the owner's head. It should take them two minutes. The second-brain skill holds the hard rules and how to do work items; they apply here too.
 
-This needs the owner. If nobody is watching, such as in a scheduled run, only do the summary in step 4 and change nothing.
+This needs the owner. In a scheduled run they read it later: number what is still open today, ask the question in step 1, and stop. Change nothing. When they answer in that chat, go on from there.
 
 Work out today in the owner's time zone. Tools return UTC times, so convert them. Use +08:00 unless the owner is somewhere else.
 

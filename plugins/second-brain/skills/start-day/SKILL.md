@@ -7,7 +7,7 @@ description: "Start the business owner's day from their second brain: a short br
 
 Give the owner a brief they can read in half a minute, then clear what needs their decision. The second-brain skill holds the hard rules and how to do work items; they apply here too.
 
-If nobody is watching, such as in a scheduled run, give the brief and stop. Change nothing and ask nothing.
+In a scheduled run the owner reads this later. Give the brief, end with the question in step 4, and stop. Change nothing. When they answer in that chat, go on from step 3.
 
 ## 1. Look
 
@@ -20,7 +20,7 @@ Work out today in the owner's time zone. Tools return UTC times, so convert them
 Lead with the one thing to do first and why. Then use only the headings that have something under them, at most five lines each, with a count for the rest:
 
 - **Today:** meetings with their time, then what the owner owes today.
-- **Overdue:** what the owner owes from earlier days, oldest first, with how late it is.
+- **Overdue:** what the owner owes from earlier days, oldest first, with how late it is. Count from `firstDueAt` when the list has it: a scheduled run may have moved `dueAt` forward so it shows up again, and that does not make it on time.
 - **Waiting on others:** what contacts owe and is due or late.
 - **Needs your OK:** drafts and open questions, by count, with who each draft is for.
 
@@ -46,7 +46,7 @@ If they add something for today, save it as in "Change a commitment".
 
 Ask which one to three things matter most today, and which goes first. Offer candidates from the brief, those that serve the outcomes set for this week before the rest. More than three is a list, not a choice: ask what can wait.
 
-If the owner has a plan at `rhythm/plan`, add today's line to the week's record, in the form the rhythm skill gives: what was chosen, how many things from yesterday were still undecided when you started, and what got in the way if they said. Read the note first and keep its lines. If there is no plan, offer once to set one up with the rhythm skill, and do not repeat it if they say no.
+If the owner has a plan at `rhythm/plan`, add today's line to the week's record, in the form the rhythm skill gives: what was chosen, how many of their own promises from the last working day were still open when you started, and what got in the way if they said. Read the note first and keep its lines. If there is no plan, offer once to set one up with the rhythm skill, and do not repeat it if they say no.
 
 Finish with one line: what changed, and the first thing to do.
 

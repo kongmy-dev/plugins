@@ -7,7 +7,7 @@ description: "Review the business owner's week with them: the week in numbers, w
 
 Fifteen minutes, five steps, one improvement. The review is about how the work runs, not a verdict on the owner. The rhythm skill says where the plan and the week's record live and when a check-in changes; the second-brain skill holds the hard rules.
 
-If nobody is watching, give step 1, ask the question in step 2, and stop. Change nothing.
+In a scheduled run the owner reads this later. Give step 1, ask the question in step 2, or in step 3 on the first review, and stop. Change nothing. When they answer in that chat, go on from there.
 
 Use plain words, and ask one question at a time.
 
@@ -15,8 +15,8 @@ Use plain words, and ask one question at a time.
 
 Read how promises went in the last 7 days, as "Reading the record" in the rhythm skill shows. Call `commitment_list`, and `notes_search` for `rhythm/` to read the plan and the last two week records. Say in five lines or fewer:
 
-- Check-ins kept, out of those planned.
-- Their own promises: on time, late, dropped, still overdue.
+- Check-ins kept, out of those planned since each one started.
+- Their own promises: on time, moved, late, dropped, still overdue.
 - How many of the outcomes set last week were reached.
 - What got in the way more than once, from the record.
 
