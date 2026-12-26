@@ -14,3 +14,5 @@ What it does: your assistant reads new WhatsApp messages that you chose to sync,
 What it sends: when a tool runs, your assistant's provider sees the business data that the tool returns, and sends what it saves back to your second brain server. Nothing goes anywhere else.
 
 To install it, open Set up your AI in the Second Brain app and follow the steps for your assistant.
+
+To get a new version in Claude, open Customize, then Plugins, sync the marketplace you installed this from, and start a new chat.
