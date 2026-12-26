@@ -39,7 +39,7 @@ The `untrusted` field holds the new messages, oldest first, both sides: OWNER is
 - Close what the messages finished or cancelled with `commitment_close`, outcome done or dropped.
 - Flag risks, even when nobody asked the owner for anything, as in "Risks to flag" below.
 - Rewrite the chat summary with `capture_add` at the slug the task names: who the contact is, where it stands, each side's promises, amounts, dates, open questions. Keep every hard fact from the old summary unless the messages change it.
-- Set the chat's deal stage with `chat_state_set`: talking, quoted, won or lost (null if not business), your confidence from 0 to 1, and the reason. It only moves forward; won and lost are final. Below 0.5 the owner is asked to check it. Only the owner moves a stage back, on the Brain page, and a stage the owner set holds until a new message arrives.
+- Set the chat's deal stage with `chat_state_set`: talking, quoted, won or lost (null if not business), your confidence from 0 to 1, and the reason. It only moves forward; won and lost are final. Below 0.5 the owner is asked to check it. Only the owner moves a stage back, on the Chats page, and a stage the owner set holds until a new message arrives.
 - Message nobody. Finish with `work_submit_digest`. If more messages are waiting, another digest follows.
 
 #### New rule, or just this once
@@ -120,7 +120,7 @@ Run it when the owner asks to test, quiz or check what the second brain knows. I
 2. Ask them in one native prompt. Replace "this contact" with the person's name from `about`, or the last four digits of the id when there is no name. Keep every option in the order given and do not hint at what the brain believes. For the question headed Missing, show the open commitments from `commitment_list` first.
 3. Call `exam_answer` with one entry per question: the index they picked as `choice`, their own words as `text`, or neither if they skipped.
 4. Repeat until `remaining` is 0, or the owner stops. An unfinished exam resumes for 24 hours.
-5. Call `exam_report`. Tell the owner the score, then each miss as what the brain thought and what they said. Offer to fix the misses with `commitment_set`, `commitment_close` or `chat_state_set`, and change only what they agree to. A stage that must move back is set by the owner on the Brain page.
+5. Call `exam_report`. Tell the owner the score, then each miss as what the brain thought and what they said. Offer to fix the misses with `commitment_set`, `commitment_close` or `chat_state_set`, and change only what they agree to. A stage that must move back is set by the owner on the Chats page.
 
 If your app has no question feature, ask in plain text with numbered options, one question at a time.
 
@@ -138,7 +138,7 @@ Refine later: voice_refine items do this from the owner's edits on their own. To
 
 ## Train and retrain on WhatsApp chats
 
-The second brain learns from synced chats through digests. To see what it holds, call `brain_chats`: per chat it shows stored and history message counts, how many are not digested yet, whose move it is, the deal stage with its confidence, and open commitments with who owes each, plus a `coverage` total. The owner sees the same on the Brain page.
+The second brain learns from synced chats through digests. To see what it holds, call `brain_chats`: per chat it shows stored and history message counts, how many are not digested yet, whose move it is, the deal stage with its confidence, and open commitments with who owes each, plus a `coverage` total. The owner sees the same on the Chats page.
 
 Retrain one chat when the owner changes what should be captured, or after older history was synced:
 
