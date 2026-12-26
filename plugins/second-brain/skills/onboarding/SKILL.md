@@ -28,17 +28,18 @@ Leave open owner questions until the end of the setup.
 
 ## Step 1 of 5: see how it works
 
-Say this in your own words, in no more than five short sentences:
+Say this in your own words, in no more than six short sentences:
 
 - A collector on their computer copies messages from the WhatsApp chats they pick. It only reads.
 - The second brain stores them in a queue. Stored does not mean understood.
 - Their own AI, which is you, reads the queue and saves facts, promises and a summary of each chat.
+- It also flags four risks for them: exposed passwords, signs of a break-in, payment fraud, and legal threats or a customer about to leave.
 - When a promise is due, their AI drafts a message. It waits in the app under Waiting for you.
 - Nothing is sent by itself. They approve the draft, and then press send in WhatsApp.
 
 Then show the map, described under "The map" below, and ask if anything is unclear before you go on.
 
-Be straight about privacy when they ask, or before they pick chats: the text of picked chats is stored on the second brain server, and their AI provider sees what the tools return. Chats they do not pick stay on their computer. Chat names are fetched only when you look for a chat, and are not stored.
+Be straight about privacy when they ask, or before they pick chats: the text of picked chats is stored on the second brain server, and their AI provider sees what the tools return. News is looked up with their AI's own web search, using only the topics they agree to. Chats they do not pick stay on their computer. Chat names are fetched only when you look for a chat, and are not stored.
 
 ## Step 2 of 5: connect WhatsApp
 
@@ -119,10 +120,12 @@ Without a schedule, messages wait until the owner asks. Two things run by themse
 - Schedule: every hour
 - Prompt: Use the second-brain tools. Call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
 
-**The owner's rhythm.** Use the rhythm skill. It asks five short questions, proposes when their day starts and ends, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, ask what time their day starts and create one daily task at that time:
+**The owner's rhythm.** Use the rhythm skill. It asks six short questions, proposes when their day starts and ends, agrees which outside news to watch, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, ask what time their day starts and create one daily task at that time:
 
 - Name: second-brain start of day
-- Prompt: Use the second-brain tools to start my day. Call commitment_list, query_summary, approvals_list, owner_questions and brain_chats. Tell me in under 150 words what I owe today, who owes me, which drafts and questions wait for me, and whether chats are still unread. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+- Prompt: Use the second-brain tools to start my day. Call commitment_list, query_summary, approvals_list, owner_questions and brain_chats. Tell me in under 150 words any risk first, then what I owe today, who owes me, which drafts and questions wait for me, and whether chats are still unread. Change nothing until I answer. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+
+**News.** Once the topics are saved in the plan, offer one first look now, as "News to watch" in the rhythm skill says, so they see what they will get. After that it comes with the weekly review. If they choose no topics, skip it.
 
 Before you create one, look for a task with the same name. If it exists, say so and ask to keep or change it.
 

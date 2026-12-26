@@ -36,9 +36,26 @@ The `untrusted` field holds the new messages, oldest first, both sides: OWNER is
 - In a group, save only what involves the owner: the owner's promises, and what a member owes or asked the owner. Skip tasks between other members, announcements and forwards.
 - When the task lists data tables and a message states a fact that belongs in one, look for the row with `records_query`, then add or change it with `record_save`, and the message id as `sourceRef`. Do not save the same fact as a note too.
 - Close what the messages finished or cancelled with `commitment_close`, outcome done or dropped.
+- Flag risks, even when nobody asked the owner for anything, as in "Risks to flag" below.
 - Rewrite the chat summary with `capture_add` at the slug the task names: who the contact is, where it stands, each side's promises, amounts, dates, open questions. Keep every hard fact from the old summary unless the messages change it.
 - Set the chat's deal stage with `chat_state_set`: talking, quoted, won or lost (null if not business), your confidence from 0 to 1, and the reason. It only moves forward; won and lost are final. Below 0.5 the owner is asked to check it. Only the owner moves a stage back, on the Brain page, and a stage the owner set holds until a new message arrives.
 - Message nobody. Finish with `work_submit_digest`. If more messages are waiting, another digest follows.
+
+#### Risks to flag
+
+Save each as a `commitment_set` with `owedBy` as `owner`, the message id as `sourceMsgId`, and an instruction that starts with "Risk: ", then says what happened and the safe next step. Flag only these four:
+
+| Risk | What it looks like | Safe next step | Due |
+|---|---|---|---|
+| Exposed secret | A password, API key, PIN or full card number in a message | Change it | The next 9 am |
+| Signs of a break-in | An app, account, server or phone was hacked or taken over | Secure the account, and tell whoever runs it | One hour from now |
+| Payment fraud | Changed bank details, or an unusual urgent request for money | Call a number the owner already had, before paying | One hour from now |
+| Business risk | A legal threat, or a customer about to leave | The owner replies or calls in person | The next 9 am |
+
+- Never copy the secret or the changed bank details into a commitment, note, table row or chat summary, even if the old summary holds them. Say what kind it is and who sent it.
+- One per matter: update the open one. Skip ordinary complaints, price talk, routine payments, expired one-time codes and what later messages settle. Skip anything older than 7 days, except an exposed secret: it stays a risk until it is changed.
+- In a group, flag only what touches the owner's business or accounts.
+- Too many flags and the owner stops reading them. When it is not clearly one of the four, leave it out.
 
 ### Follow-up items (a commitment is due)
 
@@ -46,6 +63,7 @@ Read the latest messages and choose one, then call `work_submit_follow_up`. The 
 
 - The contact owes it: action draft with a short chase message in the owner's voice and dueAt for the next check, snooze, or close.
 - The owner promised it: never chase the contact. Close it as done if the messages show it was delivered; otherwise snooze so the owner sees it again, or draft a short update to the contact (a new time, or that it is coming).
+- It starts with "Risk: ": never draft, because the contact may be the risk. Ask the owner if they are here; otherwise snooze to the next 9 am. Never close it for them.
 - Drafts become pending approvals. Nothing is sent.
 
 ### Other items
@@ -75,7 +93,7 @@ When the owner is here to start or end their day, use the start-day or end-day s
 3. Call `approvals_list` if the owner wants the held drafts read out.
 4. Call `brain_chats` and read `coverage`. If digests are waiting, say how many and since when, and offer to read them now with `work_next`; until they are read the brain knows nothing new from those chats.
 5. Use `records_query` for detail on a table, and `activity_list` to see what ran recently.
-6. Tell the owner what is open, what is due, what waits for their approval, and how much of the synced history is still unread.
+6. Tell the owner any commitment that starts with "Risk: " first, then what is open, what is due, what waits for their approval, and how much of the synced history is still unread.
 
 ## Knowledge exam
 
