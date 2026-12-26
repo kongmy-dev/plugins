@@ -16,4 +16,4 @@ What it sends: when a tool runs, your assistant's provider sees the business dat
 
 To install it, open Set up your AI in the Second Brain app and follow the steps for your assistant.
 
-To get a new version in Claude, open Customize, then Plugins, sync the marketplace you installed this from, and start a new chat.
+New versions normally reach Claude by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, and sync the marketplace you installed this from.
