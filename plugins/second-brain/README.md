@@ -8,6 +8,7 @@ What it holds:
 - A skill, `onboarding`, that explains how it works, shows your setup as a live picture, helps you connect WhatsApp, learns how you write and what comes first for you, and creates the scheduled runs. To start, open a new chat and say “Set up my second brain”.
 - Two skills for your working rhythm. `rhythm` works out your days and hours from your messages and schedules a start of day and a weekly review; `weekly-review` looks back on the week, picks one thing to improve, and adds a check-in or a data table only when your record shows a need. Say “Set up my rhythm”.
 - Two skills for every day, `start-day` and `end-day`. Say “Start my day” for a short brief of what needs you, and “End my day” to tick off what is done and move what is not.
+- A skill, `learn-me`, that gets to know how you work a little at a time. It reads your record first, then offers three ways with a recommendation, three times a week at most. After a job is done it writes down how you did it. Say “What do you know about me?” or “Stop asking” at any time.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.
 
 What it does: your assistant reads new WhatsApp messages that you chose to sync, saves notes and promises, chases what is due and drafts replies. It flags exposed passwords, signs of a break-in, payment fraud and business risks, and once a week looks up outside news on topics you choose. It cannot send messages. Drafts wait for your approval in the app.
