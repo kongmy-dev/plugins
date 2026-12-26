@@ -109,15 +109,13 @@ If your app has no question feature, ask in plain text with numbered options, on
 
 ## Optional: learn the owner's voice
 
-Do this only when the owner asks you to learn or refine how they write, or says yes to it in the onboarding skill. For the questions about voice, topics and priorities, use its training step.
+Do this when the owner asks you to learn or refine how they write. If you have the onboarding skill, use its training step, which also covers topics and priorities.
 
-1. Call `onboarding_chats`. It ranks one-to-one chats by price, quote, order and PDF signals and shows counts only. Show the owner the top chats by number and signals, and ask which to leave out: family, friends, anyone they do not sell to.
-2. Call `onboarding_tick` with `untick` for those and `tick` for any to add. Call it with both empty to accept the suggestion. Only the top 150 are used.
-3. Run the main loop. A voice extraction item holds recent chats. Lines marked OWNER are the owner's own words. Lines marked CONTACT are context only.
-4. For each situation (first inquiry, first quote, follow-up, pushback, closing) and each language they use, save 2 to 4 typical OWNER replies with `voice_exemplar_add`. Copy the text exactly and pass the message id as sourceMsgId.
-5. Read `voice_profile`, then save the owner's style with `voice_rules_set`, passing this item's `jobId` and `claimId` (it works only inside a voice extraction you hold): greeting, sign-off, length, emoji, how prices are written, language switching. Keep what is still true from the saved rules.
-6. If you notice recurring products or quote fields, suggest data tables to the owner in your reply. Do not create them without asking.
-7. Call `work_submit_voice` with the `jobId` and `claimId`. Repeat the main loop until it is empty.
+1. Call `voice_profile` with `sentMessages` true. `sent` holds what the owner already wrote in every synced chat, groups included. Follow its `whatToDo`. Never ask them to type a sample, describe their style or choose chats, unless `enough` is false.
+2. Show what you learned in a few lines, with three drafts for one real situation and the one you recommend, and ask which one they would send. What they turn down becomes a rule to avoid.
+3. Save the rules with `voice_rules_propose` and `owner_answer`, and three to eight real replies to customers with `voice_exemplar_add`.
+
+For a deeper pass over many one-to-one customer chats, and only if the owner wants it: `onboarding_chats` ranks them, `onboarding_tick` with both lists empty accepts the suggestion, and the main loop then offers a voice extraction whose task says what to do. Finish it with `work_submit_voice`. `voice_rules_set` works only inside that item.
 
 Refine later: voice_refine items do this from the owner's edits on their own. To review by hand, `voice_profile` pairs each recent draft with what the owner sent instead.
 

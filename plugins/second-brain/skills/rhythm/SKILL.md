@@ -1,6 +1,6 @@
 ---
 name: rhythm
-description: "Set up and adjust the owner's working rhythm: ask a few fixed questions, propose when their day starts and ends from how they really work, and schedule a start of day and a weekly review, then a midday check or an end of day once the record shows a need. Use when the owner says set up my rhythm, plan my schedule, change my rhythm, move or stop a check-in, or when a midday check runs. To run the review itself use weekly-review."
+description: "Set up and adjust the owner's working rhythm: work out their days, hours and news topics from how they really work, show one plan to correct, and schedule a start of day and a weekly review, then a midday check or an end of day once the record shows a need. Use when the owner says set up my rhythm, plan my schedule, change my rhythm, move or stop a check-in, or when a midday check runs. To run the review itself use weekly-review."
 ---
 
 # Working rhythm
@@ -33,16 +33,15 @@ If `records_query` refuses these, your app still has the old tool list. Ask the 
 
 Look first, without asking: working days and hours, `notes_search` for `rhythm/plan`, `commitment_list`, and the scheduled tasks in your own scheduler if you can list them. If a plan exists, show it and ask what to change. Do not start over.
 
-Then ask these, one at a time, with your question or choice feature. Always put your proposal first.
+Then work out one plan from the record and show it with three options: this plan, which you recommend, a lighter one with only the weekly review, and the same plan with an earlier or later start. Ask one question: "Which one fits?" They can change any part. Do not ask for the parts one by one, and say in a few words where each part comes from.
 
-1. **"Which days do you work?"** Propose the weekdays they usually sent messages on. Otherwise Monday to Friday.
-2. **"You usually send your first message at [first] and your last at [last]. When should your day start and end?"** Round to the nearest quarter of an hour. Propose the start half an hour before the first message, and the end no later than 7 pm even when messages run later: late messages are a habit to look at, not a finish time to plan for. If there is not enough to go on, ask only "When should your day start and end?", propose 9 am to 6 pm, and say it is a default because their synced chats do not show their hours.
-3. **"What goes wrong most often?"** Promises slip / Urgent work takes over the day / Work follows me home / I lose track of who is waiting. Save the answer as the first improvement, and agree one small change for it.
-4. **"When do we review the week?"** Propose the last working day, one hour before they finish. It takes 15 minutes.
-5. **"What news outside your business would change what you do?"** Follow "News to watch" below.
-6. **"Shall I schedule these two?"** Show both, with days, time and time zone. Create them only after a yes.
+- **Working days:** the weekdays they usually sent messages on. Otherwise Monday to Friday.
+- **Start and end of the day:** start half an hour before the usual first message, rounded to a quarter of an hour. End at the usual last message, and no later than 7 pm even when messages run later: late messages are a habit to look at, not a finish time to plan for. If there is not enough to go on, use 9 am to 6 pm and say that it is a default, because their synced chats do not show their hours.
+- **What slips most:** read it from the record. Many late or moved promises: promises slip. Many days with same-day work: urgent work takes over. Many messages after 7 pm: work follows them home. Many chats where a contact waits for them: they lose track of who is waiting. Give the numbers, and one small change to try as the first improvement. If the record shows none of these, say so, offer these four as options, and recommend promises slip.
+- **Weekly review:** the last working day, one hour before they finish. It takes 15 minutes.
+- **News to watch:** three topics, as "News to watch" below says.
 
-If they skip a question, use the proposal and say so. Save the plan, then offer to run the first start of day now with the start-day skill.
+When they agree, show the two tasks with days, time and time zone, and create them only after a yes. Save the plan, then offer to run the first start of day now with the start-day skill.
 
 Do not offer the midday check or the end of day during setup. If they ask for one, give it to them: it is their day. Say once that two habits are easier to keep than four.
 
