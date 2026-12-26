@@ -19,12 +19,13 @@ Work out today in the owner's time zone. Tools return UTC times, so convert them
 
 Lead with the one thing to do first and why. Then use only the headings that have something under them, at most five lines each, with a count for the rest:
 
+- **Risks:** every open commitment that starts with "Risk: ", due or not, with the safe next step. Always first, and do not repeat it under another heading. Never read out a secret, only what kind it is.
 - **Today:** meetings with their time, then what the owner owes today.
 - **Overdue:** what the owner owes from earlier days, oldest first, with how late it is. Count from `firstDueAt` when the list has it: a scheduled run may have moved `dueAt` forward so it shows up again, and that does not make it on time.
 - **Waiting on others:** what contacts owe and is due or late.
 - **Needs your OK:** drafts and open questions, by count, with who each draft is for.
 
-Pick the first thing in this order: a meeting in the next two hours, an overdue promise to a customer, a promise due today, a draft that waits for approval.
+Pick the first thing in this order: a risk of a break-in or payment fraud, a meeting in the next two hours, an overdue promise to a customer, any other risk, a promise due today, a draft that waits for approval.
 
 - Name people and groups from the chat summaries. Never show an id.
 - A draft can go stale. If it is more than two days old, or a chat summary or closed commitment shows the matter is settled, say so and suggest they deny it in the app.
@@ -35,7 +36,7 @@ Pick the first thing in this order: a meeting in the next two hours, an overdue 
 
 Offer these one at a time, and skip any that does not apply:
 
-1. **Overdue items:** ask for all of them in one question: done, a new date, or no longer needed. Then follow "Change a commitment" below. Do this before reading chats, or the overdue items come up as work and you would decide them instead of the owner.
+1. **Risks and overdue items:** ask for all of them in one question: done, a new date, or no longer needed. Then follow "Change a commitment" below. Do this before reading chats, or the overdue items come up as work and you would decide them instead of the owner.
 2. **Unread chats:** offer to read them now with the main loop from the second-brain skill. Afterwards tell them only what changed in the brief.
 3. **Drafts:** read them out if they want. They approve or deny in the app, under Waiting for you; you cannot do it for them.
 4. **Open questions:** put each one to them as a choice, and record it with `owner_answer`.

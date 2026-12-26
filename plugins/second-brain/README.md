@@ -10,9 +10,9 @@ What it holds:
 - Two skills for every day, `start-day` and `end-day`. Say “Start my day” for a short brief of what needs you, and “End my day” to tick off what is done and move what is not.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.
 
-What it does: your assistant reads new WhatsApp messages that you chose to sync, saves notes and promises, chases what is due and drafts replies. It cannot send messages. Drafts wait for your approval in the app.
+What it does: your assistant reads new WhatsApp messages that you chose to sync, saves notes and promises, chases what is due and drafts replies. It flags exposed passwords, signs of a break-in, payment fraud and business risks, and once a week looks up outside news on topics you choose. It cannot send messages. Drafts wait for your approval in the app.
 
-What it sends: when a tool runs, your assistant's provider sees the business data that the tool returns, and sends what it saves back to your second brain server. Nothing goes anywhere else.
+What it sends: when a tool runs, your assistant's provider sees the business data that the tool returns, and sends what it saves back to your second brain server. When it looks up news, it sends only the topics you agreed to its own web search. Nothing goes anywhere else.
 
 To install it, open Set up your AI in the Second Brain app and follow the steps for your assistant.
 
