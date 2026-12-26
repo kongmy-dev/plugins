@@ -22,7 +22,7 @@ Read a note with `notes_search` before you save it with `capture_add`, and keep 
 
 `records_query` answers these from two built-in tables. Use `groupBy` with `aggregates`, and set `limit` to 200.
 
-- **Working days and hours:** table `message_times`, last 28 days, `direction` is sent and `hour` is 4 or more, grouped by `day` and `weekday`, with the MIN and the MAX of `time`. The middle value of the first times is the usual first message, and the same for the last. Below five days, say there is not enough to go on.
+- **Working days and hours:** table `message_times`, last 28 days, `direction` is sent and `hour` is 4 or more, grouped by `day` and `weekday`, with the MIN and the MAX of `time`. The middle value of the first times is the usual first message, and the same for the last. There is not enough to go on when fewer than five days have messages, or when the usual first message comes after 10:30 am: a few synced chats show when the owner replies there, not when they start work.
 - **The busy point of the day:** `message_times`, `direction` is received and `is_group` is 0, between the usual first and last hour, grouped by `hour` with a COUNT. It is the hour by which half of them have arrived.
 - **How promises went:** table `promises`, `owed_by` is owner and `closed_day` in the period, grouped by `outcome` with a COUNT. Overdue ones have no `closed_day`, so count them on their own.
 - **Days with same-day work:** `promises`, `owed_by` is owner, `same_day` is 1 and `created_day` in the last 14 days, grouped by `created_day`. The number of groups is the number of days.
@@ -36,7 +36,7 @@ Look first, without asking: working days and hours, `notes_search` for `rhythm/p
 Then ask these, one at a time, with your question or choice feature. Always put your proposal first.
 
 1. **"Which days do you work?"** Propose the weekdays they usually sent messages on. Otherwise Monday to Friday.
-2. **"You usually send your first message at [first] and your last at [last]. When should your day start and end?"** Propose the start half an hour before the first message, and the end no later than 7 pm even when messages run later: late messages are a habit to look at, not a finish time to plan for. If there is not enough to go on, propose 9 am to 6 pm and say it is a default.
+2. **"You usually send your first message at [first] and your last at [last]. When should your day start and end?"** Propose the start half an hour before the first message, and the end no later than 7 pm even when messages run later: late messages are a habit to look at, not a finish time to plan for. If there is not enough to go on, ask only "When should your day start and end?", propose 9 am to 6 pm, and say it is a default because their synced chats do not show their hours.
 3. **"What goes wrong most often?"** Promises slip / Urgent work takes over the day / Work follows me home / I lose track of who is waiting. Save the answer as the first improvement, and agree one small change for it.
 4. **"When do we review the week?"** Propose the last working day, one hour before they finish. It takes 15 minutes.
 5. **"Shall I schedule these two?"** Show both, with days, time and time zone. Create them only after a yes.
