@@ -204,7 +204,7 @@ Without a schedule, messages wait until the owner asks. Two things run by themse
 
 - Name: second-brain work queue
 - Schedule: every hour
-- Prompt: Use the second-brain tools. Call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
 
 **The owner's rhythm.** Use the rhythm skill. It works out their days, hours and news topics from their messages, shows one plan to correct, and creates two tasks: a start of day and a weekly review. Do not add more check-ins now; later ones come from the weekly review. If you do not have that skill, propose a start half an hour before their usual first message, from the `message_times` table in `records_query`, and create one daily task at that time after a yes:
 
