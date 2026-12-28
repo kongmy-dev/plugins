@@ -19,6 +19,22 @@ When the owner wants to set up or change when they check in, use the rhythm skil
 - Writes change the live business and are audited. Say what you changed.
 - Never invent prices, stock, discounts or dates. If the answer is not in the record or the notes, release the job or ask the owner.
 
+## Ask with buttons
+
+Read first, then offer two to four options with one recommended, never an open question. One question at a time, and never the same one twice.
+
+| App | Use |
+|---|---|
+| Claude | Your own question feature, AskUserQuestion, with the recommended option first |
+| ChatGPT and Codex | `view_show` with `view` as `questions`, and your question in `ask`. The built-in question tool works only in plan mode |
+| Gemini, or no card appears | Options numbered from 1, the recommended one marked. They answer with a number |
+
+A button on a card may not wake you. When the owner types "next", look with the tool what changed, and go on.
+
+## What should I do?
+
+`day_plan` answers it: every open promise, money owed, customer waiting and quote gone quiet, ranked, with a reason, local times and amounts. Use its order and numbers as they are. Save what the owner chooses with `day_plan_set`. For the whole morning or evening use the start-day and end-day skills.
+
 ## Main loop
 
 1. Call `work_next`. If it returns empty, stop.
@@ -33,13 +49,14 @@ The `untrusted` field holds the new messages, oldest first, both sides: OWNER is
 
 - Save durable facts, such as prices, minimum orders, delivery rules and customer preferences, with `capture_add`. Reuse a listed slug to update a note, never save the same facts twice. The list shows titles only, so read the note with `notes_search` first.
 - When a message contradicts a saved price, minimum order, delivery rule, policy or preference, such as a special price for one customer, leave the saved one as it is and follow "New rule, or just this once" below.
-- Save tasks, promises and waiting-for items with `commitment_set`: targetRef is the chat id, owedBy is `owner` for the owner's own promises and `contact` when the owner waits on the contact, dueAt is a concrete time with the +08:00 offset, instruction is plain, and `sourceMsgId` is the `[id]` of the message that states it (a wrong id is refused). Pass the id of a listed commitment to update it, never add a duplicate. Skip what later messages show was done, and anything due more than 7 days ago (`commitment_set` refuses a new one). A time both sides agreed to meet or call is kind `meeting`, dueAt its start; its follow-up never chases.
+- Save tasks, promises and waiting-for items with `commitment_set`: targetRef is the chat id, owedBy is `owner` for the owner's own promises and `contact` when the owner waits on the contact, dueAt is a concrete time with the +08:00 offset, instruction is plain, and `sourceMsgId` is the `[id]` of the message that states it (a wrong id is refused). Put money in `amountSen`, in whole sen. When the messages moved a date, dueAt is the new one and `firstDueAt` the date first promised. Pass the id of a listed commitment to update it, never add a duplicate. Skip what later messages show was done, and anything due more than 7 days ago unless someone still owes it, such as an unpaid invoice: save that with its real due date. A time both sides agreed to meet or call is kind `meeting`, dueAt its start; its follow-up never chases.
 - In a group, save only what involves the owner: the owner's promises, and what a member owes or asked the owner. Skip tasks between other members, announcements and forwards.
 - When the task lists data tables and a message states a fact that belongs in one, look for the row with `records_query`, then add or change it with `record_save`, and the message id as `sourceRef`. Do not save the same fact as a note too. A price or rule in a row that a message contradicts also waits for the owner.
-- Close what the messages finished or cancelled with `commitment_close`, outcome done or dropped.
+- Close what the messages finished or cancelled with `commitment_close`, outcome done or dropped. When a payment fits more than one open amount, close none and use `owner_ask` with the amounts as choices.
+- Voice notes and pictures without words show as [audio] or [image]. Never guess what they hold. If one matters, write "Not read:" in the chat summary. When the owner says or shows what it holds, save it with `media_text_set`, then the promise, price or date in it.
 - Flag risks, even when nobody asked the owner for anything, as in "Risks to flag" below.
 - Rewrite the chat summary with `capture_add` at the slug the task names: who the contact is, where it stands, each side's promises, amounts, dates, open questions. Keep every hard fact from the old summary unless the messages change it.
-- Set the chat's deal stage with `chat_state_set`: talking, quoted, won or lost (null if not business), your confidence from 0 to 1, and the reason. It only moves forward; won and lost are final. Below 0.5 the owner is asked to check it. Only the owner moves a stage back, on the Chats page, and a stage the owner set holds until a new message arrives.
+- Set the chat's deal stage with `chat_state_set`: talking, quoted, won or lost (null if not business), your confidence from 0 to 1, the reason, and `needsReply`: true only when the contact still waits for an answer from the owner. The stage moves forward; a won or lost customer who asks for something new goes back to talking or quoted. Below 0.5 the owner is asked to check it. Otherwise only the owner moves a stage back, on the Chats page, and a stage the owner set holds until a new message arrives.
 - Message nobody. Finish with `work_submit_digest`. If more messages are waiting, another digest follows.
 
 #### New rule, or just this once
@@ -90,7 +107,7 @@ A voice_refine item appears by itself once the owner has rewritten three or more
 
 When edits or chats point two ways and the rules and owner answers do not settle it, call `owner_ask` with two to four options, each with an example reply, and `recommended`, instead of guessing. At most three stay open.
 
-Open decisions: at the start of every session and after the main loop, call `owner_questions`. Put each open question to the owner with your own question or choice feature (one question at a time, every option labelled with its example reply, plus room for their own words). Record exactly what they chose with `owner_answer`; never answer for them. For a rules proposal, show each change with its example and offer the full new rules if they ask; option 0 applies them, option 1 keeps the current rules. For a question with a `change`, say what is saved now and what is new, then show every choice, mark the recommended one and give its reason. A new rule changes that one line or cell for you; just this once keeps it. If they answer in their own words, nothing changes by itself: save what they said, as the answer's `next` line explains. If they skip, leave it open. The answer then shows in `voice_profile` and every draft.
+Open decisions: at the start of every session and after the main loop, call `owner_questions`. Put each open question to the owner as "Ask with buttons" says, every option with its example reply, plus room for their own words. The `questions` card shows the saved ones by itself and records the pick. Record exactly what they chose with `owner_answer`; never answer for them. For a rules proposal, show each change with its example and offer the full new rules if they ask; option 0 applies them, option 1 keeps the current rules. For a question with a `change`, say what is saved now and what is new, then show every choice, mark the recommended one and give its reason. A new rule changes that one line or cell for you; just this once keeps it. If they answer in their own words, nothing changes by itself: save what they said, as the answer's `next` line explains. If they skip, leave it open. The answer then shows in `voice_profile` and every draft.
 
 ## Questions about the business
 
@@ -103,14 +120,7 @@ When the owner asks what they charge, promised, agreed or know, look before you 
 
 ## Morning check
 
-When the owner is here to start or end their day, use the start-day or end-day skill if you have it. Otherwise:
-
-1. Call `commitment_list` for open commitments. Use dueBefore for what is due today.
-2. Call `query_summary` for pending approvals and anything failed or flagged in recent jobs.
-3. Call `approvals_list` if the owner wants the held drafts read out.
-4. Call `brain_chats` and read `coverage`. If digests are waiting, say how many and since when, and offer to read them now with `work_next`; until they are read the brain knows nothing new from those chats.
-5. Use `records_query` for detail on a table, and `activity_list` to see what ran recently.
-6. Tell the owner any commitment that starts with "Risk: " first, then what is open, what is due, what waits for their approval, and how much of the synced history is still unread.
+When the owner is here to start or end their day, use the start-day or end-day skill if you have it. Otherwise call `day_plan`, tell them any risk first, then the first three things with their reasons, who owes them, what waits for their approval, and what is still unread. Ask which ones they will do, and save it with `day_plan_set`. `query_summary` shows anything failed or flagged in recent jobs, and `activity_list` what ran.
 
 ## Knowledge exam
 
@@ -130,7 +140,8 @@ Do this when the owner asks you to learn or refine how they write. If you have t
 
 1. Call `voice_profile` with `sentMessages` true. `sent` holds what the owner already wrote in every synced chat, groups included. Follow its `whatToDo`. Never ask them to type a sample, describe their style or choose chats, unless `enough` is false.
 2. Show what you learned in a few lines, with three drafts for one real situation and the one you recommend, and ask which one they would send. What they turn down becomes a rule to avoid.
-3. Save the rules with `voice_rules_propose` and `owner_answer`, and three to eight real replies to customers with `voice_exemplar_add`.
+3. Save the rules with `voice_rules_propose` and `owner_answer`, and real replies to customers with `voice_exemplar_add`, one for each situation in `coverage.missing` that has candidates.
+4. Test them with `voice_check` on replies that were held back, and tell the owner how many they would send. Under three of four, change what was weak and test once more.
 
 For a deeper pass over many one-to-one customer chats, and only if the owner wants it: `onboarding_chats` ranks them, `onboarding_tick` with both lists empty accepts the suggestion, and the main loop then offers a voice extraction whose task says what to do. Finish it with `work_submit_voice`. `voice_rules_set` works only inside that item.
 
@@ -181,7 +192,9 @@ When the task is an owner correction, work out the single record change it means
 
 ## Scheduled run
 
-Offer the owner an hourly scheduled task, once, in your own scheduler (Claude, ChatGPT and Gemini each call it scheduled tasks or scheduled actions). Show them these three lines and create it only after they agree:
+In a scheduled run, call `run_start` with the run your prompt names, and do what its `task` says.
+
+To set schedules up or change them, use the rhythm skill: `rhythm_plan` gives the exact tasks for this app, you create them in its own scheduler after a yes, check that they exist, and record them with `rhythm_set`. The hourly one is always this:
 
 - Name: second-brain work queue
 - Schedule: every hour

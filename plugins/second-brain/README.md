@@ -5,9 +5,9 @@ Connects your own AI assistant to your business second brain, and teaches it how
 What it holds:
 
 - A skill, `second-brain`, with the working instructions.
-- A skill, `onboarding`, that explains how it works, shows your setup as a live picture, helps you connect WhatsApp, learns how you write and what comes first for you, and creates the scheduled runs. To start, open a new chat and say “Set up my second brain”.
-- Two skills for your working rhythm. `rhythm` works out your days and hours from your messages and schedules a start of day and a weekly review; `weekly-review` looks back on the week, picks one thing to improve, and adds a check-in or a data table only when your record shows a need. Say “Set up my rhythm”.
-- Two skills for every day, `start-day` and `end-day`. Say “Start my day” for a short brief of what needs you, and “End my day” to tick off what is done and move what is not.
+- A skill, `onboarding`, that guides you one step at a time with a card in the chat: connect WhatsApp, pick chats, read them, learn how you write and test it on replies you really sent, create the schedules in your app, and plan your first day from everything still open. To start, open a new chat and say “Set up my second brain”.
+- Two skills for your working rhythm. `rhythm` works out your days and hours from your messages, lets you correct them, and schedules a start of day and a weekly review; `weekly-review` looks back on the week, picks one thing to improve, and adds a check-in or a data table only when your record shows a need. Say “Set up my rhythm”.
+- Two skills for every day, `start-day` and `end-day`. Say “Start my day” for what comes first and why, with one to three things to set for the day, and “End my day” to tick off what is done and move what is not.
 - A skill, `learn-me`, that gets to know how you work a little at a time. It reads your record first, then offers three ways with a recommendation, three times a week at most. After a job is done it writes down how you did it. Say “What do you know about me?” or “Stop asking” at any time.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.
 

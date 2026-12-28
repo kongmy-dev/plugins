@@ -7,28 +7,32 @@ description: "Review the business owner's week with them: the week in numbers, o
 
 Fifteen minutes, five steps, one improvement. The review is about how the work runs, not a verdict on the owner. The rhythm skill says where the plan and the week's record live and when a check-in changes; the second-brain skill holds the hard rules.
 
-In a scheduled run the owner reads this later. Give step 1, ask the question in step 2, or in step 3 on the first review, and stop. Change nothing. When they answer in that chat, go on from there.
+In a scheduled run, call `run_start` first and do what its `task` says: give step 1, ask the question in step 2, or in step 3 on the first review, and stop. When they answer in that chat, go on from there.
 
 Use plain words, and ask one question at a time.
 
 ## 1. The week in numbers, and the news
 
-Read how promises went in the last 7 days, as "Reading the record" in the rhythm skill shows. Call `commitment_list`, and `notes_search` for `rhythm/` to read the plan and the last two week records, and for `playbook/priorities`. Say in five lines or fewer:
+Read these as "Reading the record" in the rhythm skill shows, each for the last 7 days and the 7 before: `day_picks`, `promises`, and `day_plan` for what is open now. Call `voice_profile` for `learning` and `rhythm_plan` for `saved`. Read `rhythm/plan` and the last two week records with `notes_search`. Say in six lines or fewer:
 
-- Check-ins kept, out of those planned since each one started.
+- Things picked for a day, and how many were done that day.
 - Their own promises: on time, moved, late, dropped, still overdue.
+- Money owed to them now, and who is latest.
 - How many of the outcomes set last week were reached.
-- What got in the way more than once, from the record.
+- Drafts: sent without a change, sent after a change, turned down. This shows whether the brain is learning how they write.
+- What got in the way more than once, and any schedule that did not run.
 
 Give the number and what it was the week before, if the record has it. If the record is thin, say so. Never fill a gap with a guess.
 
 Then the news: look up the `News topics` in the plan, as "News to watch" in the rhythm skill says, and add at most three lines. If the plan has no topics and does not say they chose none, propose three at the end of the review, once, and save the answer either way.
 
-If there is no plan yet, do this review anyway, then offer the rhythm skill to set one up.
+If no schedule is saved, do this review anyway, then offer the rhythm skill to set one up.
 
 ## 2. "Did last week's change help?"
 
 Read the improvement from the plan and how they said they would know. Show what the numbers say, then ask: keep it, adjust it, or drop it. Settle this before anything new. On the first review there is nothing to judge, so skip it.
+
+**When drafts get worse:** if more than a third were changed or turned down, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `voice_rules_propose`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
 
 ## 3. "What took more of your time than it should have?"
 
@@ -42,7 +46,7 @@ If last week's change is being adjusted, that is the one thing. Do not add a sec
 
 ## 4. "What must be true by the end of next week?"
 
-Up to three outcomes. Offer candidates from open promises, open risks, what is overdue, and news that needs a step from them. If `playbook/priorities` is saved, put them in the owner's own order. If `rhythm/about-me` says what they aim for or which work they would rather not take, use it to choose the candidates. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
+Up to three outcomes. Offer candidates from the top of `day_plan`, which already follows the owner's own order, and news that needs a step from them. If `rhythm/about-me` says what they aim for or which work they would rather not take, use it to choose the candidates. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
 
 If they name more than three, ask which three. The rest stay in the list without being chosen.
 

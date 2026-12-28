@@ -48,9 +48,9 @@ Take the earliest group that still has an open topic, and in it the topic with t
 
 | Group | Topic | Question | Look at | Three usual ways | Used in |
 |---|---|---|---|---|---|
-| 1 | brief | How should I tell you things? | What they chose and acted on in the week's record | Short list, worst news first / One thing at a time / The full picture with reasons | Briefs |
+| 1 | brief | How should I tell you things? | What they picked and finished in `day_picks` | Short list, worst news first / One thing at a time / The full picture with reasons | Briefs |
 | 1 | late | When you will miss a date, when do you tell the customer? | Their own late and moved promises, and those chats' summaries | As soon as I know, with a new date / On the day / When they ask | Messages |
-| 1 | after-hours | A customer writes after you finish work. What then? | Messages sent and received after the end time in `rhythm/plan`, or after 7 pm | Next morning / Only if urgent / I answer when I see it | Briefs |
+| 1 | after-hours | A customer writes after you finish work. What then? | Messages sent and received after their end time, `hours` in `rhythm_plan` | Next morning / Only if urgent / I answer when I see it | Briefs |
 | 2 | chase | How long do you wait before you chase someone? | What contacts owed, when it was due and when it closed | Two days / A week / I call instead | Messages |
 | 2 | price | A customer asks for a lower price. What do you do? | Summaries and notes of quotes | Hold the price and say why / Offer less for less / A better price for more | Messages |
 | 2 | watch | What slips past you, that I should watch? | Late promises, quotes without an answer, customers gone quiet | Quotes nobody answered / My own promises / Customers gone quiet | Briefs |
@@ -59,14 +59,14 @@ Take the earliest group that still has an open topic, and in it the topic with t
 | 3 | big-decisions | What do you want in front of you before a big decision? | How earlier ones were made, in notes and week records | The numbers / A view from someone you trust, by role / A night to sleep on it | Weekly review |
 | 3 | aim | What should the business give you more of this year? | Outcomes they set, week after week | Steadier money / Bigger customers / Fewer hours | Weekly review |
 
-Skip a topic when it is settled, set to never, or waiting for its date. Skip it too when the answer is already saved somewhere: look in `voice_profile`, `playbook/priorities` and `rhythm/plan` first. What goes wrong most often, their hours, their voice and what comes first are asked elsewhere. If what is saved answers the topic, write it in the note as settled and say nothing.
+Skip a topic when it is settled, set to never, or waiting for its date. Skip it too when the answer is already saved somewhere: look in `voice_profile`, `playbook/priorities` and `rhythm_plan` first. What goes wrong most often, their hours, their voice and what comes first are asked elsewhere. If what is saved answers the topic, write it in the note as settled and say nothing.
 
 ## Look, then offer
 
 1. **Look.** For a topic used in messages, call `voice_profile` with `sentMessages` true: it shows what the owner wrote and what they were answering, chat by chat. Skip its `whatToDo`, which is for learning their style, and skip chats with family or friends. For the rest, use `notes_search` for chat summaries and notes, `commitment_list`, and `records_query` on `promises` and `message_times`, as "Reading the record" in the rhythm skill shows. You need at least two separate cases that point the same way. With fewer, try the next topic. When no topic has two, ask nothing, unless the owner asked for a question or none was asked for two weeks: then offer the usual ways, and say that they are common ways and not read from the record.
 2. **Say what you saw** in one line, with the count: "Twice this month a date slipped, and both times you told the customer the day before."
 3. **Offer three ways,** your recommendation first with a short reason. Change the usual ways to fit what you saw, in their own words where you can. For a topic used in messages, add to each a short reply that shows it.
-4. **Ask once,** with your own question or choice feature. Without one, number them 1 to 3. Add "Not now" as the last choice. They can always answer in their own words.
+4. **Ask once,** with buttons, as the second-brain skill says for this app. Without them, number the ways 1 to 3. Add "Not now" as the last choice. They can always answer in their own words.
 
 Recommend what serves the business, not only the habit. If the record shows that the habit costs them, say so: "You usually tell them on the day. Two of the three were annoyed. I would tell them as soon as you know."
 
