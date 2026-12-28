@@ -63,6 +63,7 @@ Finish with one line: what changed, and the first thing to do. Then, if the lear
 ## Change a commitment
 
 - **Done or dropped:** `commitment_close` with the outcome they gave.
+- **"I asked them" or "I chased them":** `commitment_asked`. The money or the item stays open, and comes back in three days. Only "they paid" or "it came" closes it.
 - **New date:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
 - **New item:** `commitment_set` with `owedBy` as `owner` for the owner's own work, because it is saved as the contact's when left out. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the list first so you do not add it twice.
 - If they give a day and no time, use 6 pm that day, and say so.
