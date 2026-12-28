@@ -7,15 +7,13 @@ description: "End the business owner's day with their second brain: tick off wha
 
 Leave nothing open that is finished, nothing overdue without a new date, and nothing important only in the owner's head. It should take them two minutes. The second-brain skill holds the hard rules and how to do work items; they apply here too.
 
-This needs the owner. In a scheduled run they read it later: number what is still open today, ask the question in step 1, and stop. Change nothing. When they answer in that chat, go on from there.
-
-Work out today in the owner's time zone. Tools return UTC times, so convert them. Use +08:00 unless the owner is somewhere else.
+This needs the owner. In a scheduled run, call `run_start` first and do what its `task` says. When they answer in that chat, go on from there.
 
 ## 1. Tick off the day
 
 Do this before you read new messages. Otherwise the due items come up as work, and you would decide them instead of the owner.
 
-Call `commitment_list` with `dueBefore` set to the end of today, and `brain_chats` for the names. Number what is open, the owner's own promises first. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
+Call `day_plan`. Use its order, local times and days late as they are. Number today's picks first, then whatever else the owner owed today or earlier, then money that was due. If they planned the day on a card, `view_show` with `view` as `day` lets them press Done on each pick; ask about the rest in the chat. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
 
 - **Done or dropped:** `commitment_close` with the outcome they gave.
 - **Moved:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
@@ -42,15 +40,17 @@ If chats are left unread, say how many, and that tomorrow's list may miss someth
 
 ## 4. Tomorrow
 
-Call `commitment_list` and `approvals_list`. Close in under 100 words:
+Call `day_plan` with `day` as its `nextWorkingDay`. Close in under 100 words:
 
-- What was closed, moved and added, by count, and what the messages brought in. Count only what you saw change in this chat.
-- What tomorrow starts with: anything still overdue, meetings, then the owner's promises due.
+- What was closed, moved and added, by count. Count only what you saw change in this chat.
+- What the next working day starts with: meetings, then the first three in the list with their reasons.
 - Drafts that still wait, by count. They approve or deny them in the app, under Waiting for you.
 
-If the owner has a plan at `rhythm/plan`, add today's line to the week's record with `capture_add`, in the form the rhythm skill gives: what was done, what moved, and what got in the way. Read the note with `notes_search` first and keep its lines.
+Then offer to set that day now: `view_show` with `view` as `day` and the same `day`, or the suggested three as a numbered list, saved with `day_plan_set`. "Leave it for the morning" is a good answer.
 
-Name people and groups from the chat summaries. Never show an id. If tomorrow is empty, say so and stop. Do not add work to fill it.
+If something got in the way today, add one line to the week's record, in the form the rhythm skill gives. What was picked and done is already recorded.
+
+Name people and groups. Never show an id. If the next day is empty, say so and stop. Do not add work to fill it.
 
 ## 5. One thing to remember
 
