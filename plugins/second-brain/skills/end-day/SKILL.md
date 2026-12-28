@@ -17,7 +17,7 @@ Call `day_plan`. Use its order, local times and days late as they are. Number to
 
 - **Done or dropped:** `commitment_close` with the outcome they gave.
 - **Moved:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
-- **Something a contact owes:** ask for the next date to check. A chase is drafted when that date comes, and waits for the owner's approval.
+- **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_asked`: it stays open and comes back in three days, when a chase is drafted for the owner's approval. A new date they promised is `commitment_set` with that `dueAt`.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Leave anything they did not mention as it is, and say it stays overdue. Silence is not a yes.
 

@@ -185,7 +185,7 @@ When the task is an owner correction, work out the single record change it means
 ## Watches, commitments and notes
 
 - `watch_set` saves a read-only SELECT that the hourly heartbeat runs. Matching rows raise a nudge on the owner's Today screen. Reusing a name replaces the watch.
-- `commitment_set` records a promise or a waiting-for item with a due time. Pass the id to update one. `commitment_close` finishes one.
+- `commitment_set` records a promise or a waiting-for item with a due time. Pass the id to update one. `commitment_close` finishes one. When the owner asked for money or an item that has not come, use `commitment_asked`: it stays open and is checked again in three days.
 - `capture_add` saves a wiki fact or a playbook rule by slug. Reusing a slug overwrites the whole note, so read it with `notes_search` first and keep what is still true. It refuses to change or drop a saved line and shows you which. Then keep the line, ask the owner, or pass `replaces`: `owner_said` when they told you in this chat (never from a WhatsApp message), `not_a_rule` when the line is status or wording and not a price, rule or preference.
 - `define_table` creates or migrates a data table. Check `records_query` afterwards.
 - `record_save` adds a row, or changes one when you pass its `_id` as `rowId`. Look with `records_query` first so nothing is added twice.
