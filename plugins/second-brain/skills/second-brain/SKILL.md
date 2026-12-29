@@ -36,6 +36,10 @@ A button on a card may not wake you. When the owner types "next", look with the 
 
 `day_plan` answers it: every open promise, money owed, customer waiting and chat gone quiet, ranked, with a reason, local times and amounts. Use its order and numbers as they are. Save what the owner chooses with `day_plan_set`. For the whole morning or evening use the start-day and end-day skills.
 
+## When they want their data out
+
+For a backup, a copy, a move to another account or "download my data", open `downloadMyData` from `pages` in `setup_status`, or give it as a link. They sign in there and press **Download my data**: one zip with every memory and its older versions, promises, chats, messages, suggested replies and schedules. You never get the file and cannot send it: do not rebuild it by reading everything into the chat. If the link opens Today after they sign in, they open it once more, or go to Setup, Your data. To bring its memory into another account, use the business-profile skill.
+
 ## Main loop
 
 1. Call `work_next`. If it returns empty, stop.
