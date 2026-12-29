@@ -21,7 +21,7 @@ Read a note with `notes_search` before you save it with `capture_add`, and keep 
 
 ## Set up or change the schedules
 
-1. Call `rhythm_plan` with the `app` you run in, and `hourly` false on a free plan. It returns the tasks to create with name, days, time, time zone, recurrence rule and prompt. Never work out a time yourself.
+1. Call `rhythm_plan` with the `app` you run in, and `hourly` true only when you know their plan can run a task every hour. `saved` names the `app` that already runs each: when that is another app, say so by name, and do not make a second set here unless they want to move them. When `planLimit` has text, tell them that first. It returns the tasks to create with name, days, time, time zone, recurrence rule and prompt. Never work out a time yourself.
 2. If `confirm` has text, do what it says. The hours are a guess from their messages, not their opening hours: look for stated hours with `notes_search`, then ask one question with days, start and end filled in. Pass the answer as `hours` to get the right lines.
 3. Show `view_show` with `view` as `schedules`, and the same `app` and `hourly`. They correct days and times on the card, and "Create these" sends you the agreed list. Without a card, one short list and one yes.
 4. Create each one in **this app's own scheduler**, as `howToCreate` says. Copy the name, days, time, time zone and `prompt` exactly, and use the times the owner changed. A task with the same name is changed, never doubled. "second-brain morning check" is an older start of day: change it too.
