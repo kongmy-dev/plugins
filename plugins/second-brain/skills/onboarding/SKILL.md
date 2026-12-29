@@ -186,7 +186,7 @@ The work queue is always this one:
 
 - Name: second-brain work queue
 - Schedule: every hour
-- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If a second-brain tool is not listed, search your tools for its exact name first. If it is still missing or waits for approval, say so in one line and stop.
 
 If this app has no scheduler that you can reach, say so, and give the lines ready to paste, one task at a time. If you only see a form that the owner must confirm, tell them which button to press. Never say that a schedule exists because you described it.
 

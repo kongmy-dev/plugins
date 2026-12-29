@@ -198,7 +198,7 @@ To set schedules up or change them, use the rhythm skill: `rhythm_plan` gives th
 
 - Name: second-brain work queue
 - Schedule: every hour
-- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If the second-brain tools are missing or wait for approval, say so in one line and stop.
+- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If a second-brain tool is not listed, search your tools for its exact name first. If it is still missing or waits for approval, say so in one line and stop.
 
 An empty run changes nothing and leaves no trace in the activity trail. If your app cannot run every hour, use its shortest interval and tell the owner. If it has no scheduler, say so and offer to run the main loop whenever they ask.
 
@@ -206,7 +206,9 @@ A scheduled run stalls when a tool waits for approval. Tell the owner to allow t
 
 ## When a tool named here is missing
 
-Your app keeps its own copy of the tool list, so a new tool can show up late. Carry on with the tools you have, and tell the owner in one line which tool is missing and to start a new chat later. If a new chat a day later still lacks it, ask them to disconnect and reconnect the Second Brain connector. Never pretend you called a missing tool.
+Some apps list a tool only after you search for it. Search your tools for its exact name, one name per search, before you call it missing.
+
+Your app also keeps its own copy of the tool list, so a new tool can show up late. If the search finds nothing, carry on with the tools you have, and tell the owner in one line which tool is missing and to start a new chat later. If a new chat a day later still lacks it, ask them to disconnect and reconnect the Second Brain connector. Never pretend you called a missing tool.
 
 ## Feedback about the product
 
