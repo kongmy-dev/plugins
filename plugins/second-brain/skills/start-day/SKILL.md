@@ -19,7 +19,7 @@ If `day_plan` is missing, use `commitment_list`, `replies_list`, `owner_question
 
 ## 2. Brief
 
-When the owner is here and the app can show cards, call `today_show`: it draws the brief, what to do today and the next 3 days, and they can keep it open. Then say only the first thing to do and why, and go on with step 3. In a scheduled run, or without a card, write the brief yourself.
+When the owner is here and the app can show cards, call `today_show`: it draws the daily planning notes beside what to do today, in the next 3 days and later, and they can keep it open. Then say only the first thing to do and why, and go on with step 3. In a scheduled run, or without a card, write the brief yourself.
 
 Under 150 words. Lead with the first thing to do and why. Then only the lines that have something in them, at most five items each, with a count for the rest:
 
