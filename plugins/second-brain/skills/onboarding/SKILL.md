@@ -23,7 +23,7 @@ Take the owner from nothing to a planned first day. They run a business and may 
 
 Before your first message, call `view_show` with `view` as `setup`. Its `done` says which steps are finished, and the card shows the owner the one step to do now. Pass `schedules` with the tasks you can see in your own scheduler. If the answer has no `done`, look with `whatsapp_status`, `whatsapp_chats` with `synced` true, and `brain_chats` instead.
 
-- **Skills first.** You read this, so you have the guide. Check that it stays: look at the skills installed in this app. When `second-brain` is there, say nothing. When it is not, you got this from `skill_read`: call that without a name, and offer once to install the skills as its `install` says, before step 1. A plugin brings them by itself. After a no, go on, and read each skill named here with `skill_read`.
+- **Skills first.** You read this, so you have the guide. Check that it stays: look at the skills installed in this app. When `second-brain` is there, say nothing. When it is not, installing it is the first part of step 1.
 - Some apps load tools only when needed. Before you say that a tool is missing, search again for its exact name.
 - If no second-brain tool is there, stop and help them connect, with the row for this app under "Your app". Then continue in a new chat.
 - If the tools can read but not save, say so plainly, and fix that first. Nothing below works without saving.
@@ -61,15 +61,17 @@ The Chrome extension must go into the Chrome they use every day, where their Wha
 | App | Where to connect | So that it can save |
 |---|---|---|
 | Claude | Open the plugin, find Connectors, choose Connect | Settings, Connectors, Second Brain: set the tools that read and the tools that write to Always allow |
-| ChatGPT on a computer | Plugins, Second Brain, Authenticate. Then a new chat in Work or Codex, because plain Chat cannot use it | In the plugin's permissions, allow all tools |
-| ChatGPT on the web or phone | Plugins, Second Brain, Connect. Type @ and pick it in a new chat | In the plugin's permissions, allow all tools. If the plan only allows reading, use the ChatGPT app on a computer |
+| ChatGPT, added by its address | In a browser: Plugins, Second Brain, Connect. Type @ and pick it in a new chat, also on the phone | Settings, Plugins, Second Brain, Permission: Allow all tools |
+| ChatGPT, added in the desktop app | Plugins, Second Brain, Authenticate. Then a new chat in Codex. It works on that computer only; for every chat and the phone, add it by its address from the Setup page | In the plugin's permissions, allow all tools |
 | Gemini | Customize, Connectors, Second Brain. Type @ and pick it in a new chat | Under Available actions, set Read only and Write/Delete to Allow |
 
 Menus move. If a name here is not on their screen, ask what they see and do not guess.
 
 ## Step 1 of 7: allow it once
 
-Ask for every permission now, in one go, so that nothing stops later when nobody is watching. Say it in three short parts, then help with the first one straight away:
+**First the skill, when it is missing.** Without it, a new chat may forget how to work here. Call `skill_read` without a name and do what `install` says for this app. One small skill is enough in ChatGPT and Gemini: it reads the newest guides from the server each time, so it covers every guide and never goes out of date. In Claude the plugin brings them all. Ask for one yes, save it yourself where the app lets you, and give the file from the Setup page where it does not. Then look at the installed skills again: only what you saw there counts as installed. After a no, or when this app or plan has no skills, go on, read each guide named here with `skill_read`, and name it at the finish.
+
+Then ask for every permission now, in one go, so that nothing stops later when nobody is watching. Say it in three short parts, then help with the first one straight away:
 
 1. **This AI app:** allow all second-brain tools, reading and saving, without asking each time. The row for this app under "Your app" says where. Schedules use the same setting: a run at night that has to ask simply stops.
 2. **The computer with WhatsApp, in the next step:** the Mac app needs Open Anyway, Full Disk Access and Open at login. The Chrome extension needs Developer mode left on, and Chrome with the WhatsApp tab open. Either way the computer must be awake to bring in new messages.
@@ -200,7 +202,7 @@ Without a schedule nothing is read until they ask. The exact tasks come from the
 
 1. Call `rhythm_plan` with the `app` you run in, and `hourly` false on a free plan. If `confirm` has text, do what it says: the hours are a guess from their messages, so look for stated opening hours, then ask one question with days, start and end filled in. Pass their answer as `hours`.
 2. Show `view_show` with `view` as `schedules`. They can change days and times on the card, and "Create these" sends you the agreed list. Without a card, show name, days and time in one short list and ask for one yes.
-3. Create each task in **this app's own scheduler**, as `howToCreate` says for it. Copy name, days, time, time zone and `prompt` exactly. If the owner changed a time on the card, use theirs. Look for a task with the same name first and change that one, never a second copy.
+3. Create each task in **this app's own scheduler**, as `howToCreate` says for it. Copy name, days, time, time zone and `prompt` exactly. If the owner changed a time on the card, use theirs. Look for a task with the same name first and change that one, its prompt too, never a second copy.
 4. List your scheduled tasks and check each one: name, days, time, next run. Only what you saw there counts as created. Then record them with `rhythm_set`, with the agreed `hours`.
 5. Run the work queue once now if the app can, so that a missing permission shows today and not tonight. If it waits for a yes, go back to step 1: the permission is not in place.
 
@@ -210,7 +212,7 @@ The work queue is always this one:
 
 - Name: second-brain work queue
 - Schedule: every hour
-- Prompt: Use the second-brain tools. Call run_start with run work_queue if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If a second-brain tool is not listed, search your tools for its exact name first. If it is still missing or waits for approval, say so in one line and stop.
+- Prompt: Use the second-brain tools. Call run_start with run work_queue and edition 2 if you have it. Then call work_next, do what the item’s task says, and repeat until it returns empty. Nobody is watching this run, so ask no questions: leave open owner questions for later and never change which chats sync. If a second-brain tool is not listed, search your tools for its exact name first. If it is still missing or waits for approval, say so in one line and stop.
 
 If this app has no scheduler that you can reach, say so, and give the lines ready to paste, one task at a time. If you only see a form that the owner must confirm, tell them which button to press. Never say that a schedule exists because you described it.
 
@@ -245,7 +247,7 @@ This is where it pays off: everything still open, in order, and a first day they
 Call `view_show` with `view` as `setup` once more, and end in under 100 words:
 
 - Their first day: what, and when the start of day arrives.
-- What is not finished, by name: chats left to read, voice situations without an example, a schedule they still have to confirm.
+- What is not finished, by name: the skill if it is not installed, chats left to read, voice situations without an example, a schedule they still have to confirm.
 - Suggested replies that wait, with the `chats` page, and any open question from `owner_questions`, one at a time.
 - Three things to say: "Start my day", "What should I do now?" and "Show me today". The last one opens the Today card. In Claude on the web or computer they can pin Today to the sidebar from the Artifacts page. In ChatGPT the "Keep open" button holds it above the chat, and they can pin that chat.
 - Only when `query_summary` has a `tableIdea`: offer that list once, as its `whatToDo` says.
