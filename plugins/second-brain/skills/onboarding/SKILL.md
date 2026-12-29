@@ -216,11 +216,24 @@ If this app has no scheduler that you can reach, say so, and give the lines read
 
 News topics are not part of the setup. The weekly review offers them.
 
+## Before the first day: what else your AI should see
+
+WhatsApp is not the whole business. This is one short question, not a step of its own, and nothing waits for it.
+
+1. Look at the tools you have in this app: a calendar, email, files, accounting. A tool you can call counts, a name in a list does not.
+2. Call `connectors_set` with the `app` and what you found as `connected`. It returns `suggest`: what would help this owner and why, from what their chats are about.
+3. Think it over yourself too. A clinic lives by its calendar, a shop by its orders, a contractor by drawings and quotes in files. Look in this app's own list of connectors, and name only what you find there.
+4. Offer one to three, the calendar first when it is missing, each with one line on what it gives them. "Connect Google Calendar, and your morning brief shows every meeting, not only the ones agreed on WhatsApp." Add "Not now". If you do not know whether they use Google or Microsoft, ask that first.
+5. After a yes, give the steps from `howToConnect`, and wait. They sign in themselves. Then read today's events, or one small thing, to see that it works. Some apps show new tools only in a new chat: say so.
+6. Record each with `connectors_set`: connected once it answered you, suggested when they want to think, declined after a no.
+
+Say once what it means: you read these when a question or the day needs it, and only what they ask to keep is saved in the second brain. For the schedules, their calendar must also be allowed without a question.
+
 ## Step 7 of 7: plan your first day
 
 This is where it pays off: everything still open, in order, and a first day they chose.
 
-1. Call `day_plan`. After their working hours or on a day off, pass `nextWorkingDay` from the answer as `day`.
+1. Call `day_plan`. After their working hours or on a day off, pass `nextWorkingDay` from the answer as `day`. With a calendar connected, read that day from it too.
 2. Clean up before you show it. Look at everything late, at money owed and at chats gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_close`. Money they asked for but did not get stays open: `commitment_asked`. Change nothing they did not name.
 3. Say in three lines what is open. When chats are still unread, start with that number, because the total is not complete: "12 chats are not read yet. In the others, RM 1,240 is owed to you." Then how many promises are late, who waits for an answer, and how many pictures or voice notes have no words.
 4. Show `view_show` with `view` as `day` and the same `day`. The three suggested ones are ticked; they change them and press "Set my day". Without a card, number the first six with their reasons, mark the three suggested with their times, and save the answer with `day_plan_set`.
