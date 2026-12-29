@@ -28,7 +28,8 @@ If nothing is due, say so and go on.
 Ask one question: did they promise anything, or were they promised anything, today that is not in WhatsApp, such as in a call or a meeting?
 
 - **A promise:** `commitment_set` with `owedBy` as `owner` for the owner's own. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the full list first so you do not add it twice.
-- **A fact worth keeping,** such as a price or a rule: look with `memory_search`, then save it with `memory_save`. Keep what is still true in one you update. A choice they made today, such as a new supplier or a changed price, is kind decision, with the reason they gave. If it differs from what is saved, ask whether it is a new rule or just this once, and change the saved line only for a new rule, with `replaces` set to `owner_said`.
+- **A fact worth keeping,** such as a price or a rule: look with `memory_search`, then save it with `memory_save`. Keep what is still true in one you update. If it differs from what is saved, ask whether it is a new rule or just this once, and why, as "New rule, or just this once" in the second-brain skill says.
+- **A decision they made today,** such as a new supplier or no more rush jobs: save it as "Decisions" in the second-brain skill says, with the reason they gave. If they gave none, ask once with two or three likely ones, and take "no reason" for an answer.
 
 ## 3. Read the day's messages
 
