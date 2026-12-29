@@ -28,9 +28,9 @@ Before your first message, call `setup_status`. Its `nextStep` is the one step t
 - If no second-brain tool is there, stop and help them connect, with the row for this app under "Your app". Then continue in a new chat.
 - If the tools can read but not save, say so plainly, and fix that first. Nothing below works without saving.
 
-## The card
+## The two cards
 
-`view_show` draws a card where the owner has something to tick or change: `chats`, `questions`, `schedules` or `day`. Never open one to show a status or to repeat what you say: how the setup stands is text, a few short lines.
+`view_show` with `view` as `chats` lets them tick which chats sync, and `today_show` opens Today. Everything else is said and asked in the chat. Never open one to show a status or to repeat what you say: how the setup stands is text, a few short lines.
 
 - They see the card, so never repeat it in text. Say one line, and wait.
 - A button on the card can save by itself and then write to you, such as "I have picked my chats." Some apps do not wake you for that, so tell them once: "If nothing happens after a button, type next."
@@ -41,8 +41,8 @@ Before your first message, call `setup_status`. Its `nextStep` is the one step t
 | App | Use |
 |---|---|
 | Claude | Your own question feature, AskUserQuestion, with the recommended option first |
-| ChatGPT and Codex | ChatGPT's own choice buttons in the chat. Only when you have none here: `view_show` with `view` as `questions` and your question in `ask` |
-| Gemini, or no card appears | Options numbered 1 to 3, the recommended one marked. They answer with a number |
+| ChatGPT and Codex | Your own choice buttons in the chat, when you have them here |
+| Gemini, or no buttons here | Options numbered 1 to 3, the recommended one marked. They answer with a number |
 
 One question at a time. Never ask the same thing twice, once with buttons and once in text.
 
@@ -205,8 +205,8 @@ Without a schedule nothing is read until they ask. The exact tasks come from the
 **Then the plan of this app.** Ask which plan they have if you cannot see it. Never promise an hourly run before you know. ChatGPT Free and Go, and Gemini without Google AI Pro or Ultra, run a task at most once a day and pick the minute themselves. Claude needs a paid plan for any schedule.
 
 1. Call `rhythm_plan` with the `app` you run in, and `hourly` true only when their plan can do it. When `planLimit` has text, tell them that first. If `confirm` has text, do what it says: the hours are a guess from their messages, so look for stated opening hours, then ask one question with days, start and end filled in. Pass their answer as `hours`.
-2. Show `view_show` with `view` as `schedules`, and the same `app` and `hourly`. They can change days and times on the card, and "Create these" sends you the agreed list. Without a card, show name, days and time in one short list and ask for one yes.
-3. Create each task in **this app's own scheduler**, as `howToCreate` says for it. Copy name, days, time, time zone and `prompt` exactly. If the owner changed a time on the card, use theirs. Look for a task with the same name first and change that one, its prompt too, never a second copy.
+2. Say them in the chat: name, days and time in one short list, and ask "Create these, or change one?" When they change days or hours, call `rhythm_plan` again with `hours`.
+3. Create each task in **this app's own scheduler**, as `howToCreate` says for it. Copy name, days, time, time zone and `prompt` exactly. If the owner changed a time, use theirs. Look for a task with the same name first and change that one, its prompt too, never a second copy.
 4. List your scheduled tasks and check each one: name, days, time, next run. Only what you saw there counts as created. Then record them with `rhythm_set`, with the agreed `hours`.
 5. Run the work queue once now if the app can, so that a missing permission shows today and not tonight. If it waits for a yes, go back to step 1: the permission is not in place.
 
@@ -242,7 +242,7 @@ This is where it pays off: everything still open, in order, and a first day they
 1. Call `day_plan`. After their working hours or on a day off, pass `nextWorkingDay` from the answer as `day`. With a calendar connected, read that day from it too.
 2. Clean up before you show it. Look at everything late, at money owed and at chats gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_close`. Money they asked for but did not get stays open: `commitment_asked`. Change nothing they did not name.
 3. Say in three lines what is open. When chats are still unread, start with that number, because the total is not complete: "12 chats are not read yet. In the others, RM 1,240 is owed to you." Then how many promises are late, who waits for an answer, and how many pictures or voice notes have no words.
-4. Show `view_show` with `view` as `day` and the same `day`. The three suggested ones are ticked; they change them and press "Set my day". Without a card, number the first six with their reasons, mark the three suggested with their times, and save the answer with `day_plan_set`.
+4. Number the first six with their reasons, mark the three suggested with their times, ask "Set these, or change one?", and save the answer with `day_plan_set` and the same `day`.
 5. Offer to prepare the first one now: draft the reply, the reminder or the list they need.
 6. For whatever has no date but matters, ask for a day, and save it. Something with no date never comes back.
 
