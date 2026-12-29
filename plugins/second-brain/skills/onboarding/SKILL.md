@@ -23,6 +23,7 @@ Take the owner from nothing to a planned first day. They run a business and may 
 
 Before your first message, call `view_show` with `view` as `setup`. Its `done` says which steps are finished, and the card shows the owner the one step to do now. Pass `schedules` with the tasks you can see in your own scheduler. If the answer has no `done`, look with `whatsapp_status`, `whatsapp_chats` with `synced` true, and `brain_chats` instead.
 
+- **Skills first.** You read this, so you have the guide. Check that it stays: look at the skills installed in this app. When `second-brain` is there, say nothing. When it is not, you got this from `skill_read`: call that without a name, and offer once to install the skills as its `install` says, before step 1. A plugin brings them by itself. After a no, go on, and read each skill named here with `skill_read`.
 - Some apps load tools only when needed. Before you say that a tool is missing, search again for its exact name.
 - If no second-brain tool is there, stop and help them connect, with the row for this app under "Your app". Then continue in a new chat.
 - If the tools can read but not save, say so plainly, and fix that first. Nothing below works without saving.
