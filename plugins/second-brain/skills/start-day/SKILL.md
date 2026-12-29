@@ -47,7 +47,7 @@ If chats wait to be read, offer to read them now with the main loop from the sec
 
 ## 4. Set the day
 
-Number the suggested three with their times, ask "Set these, or change one?", and save the answer with `day_plan_set`. When the Today card is open, they can also press "Plan my day" on it.
+If one of the `principles` in `day_plan` speaks for another order, say so and name it. Number the suggested three with their times, ask "Set these, or change one?", and save the answer with `day_plan_set`. When the Today card is open, they can also press "Plan my day" on it.
 
 - A suggested time that clashes with a meeting in their calendar: propose the next free time, and save theirs as `plannedTime`.
 - More than three is a list, not a choice: ask what can wait.
@@ -61,7 +61,7 @@ Then offer to do the first one with them now: draft the reply, the chase or the 
 Offer these after the day is set, one at a time:
 
 - **Suggested replies:** `brain_chats` with `withReply` true holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_suggest` and its `id` as `dismiss`.
-- **Questions:** ask them in the chat as "Ask with buttons" says, one at a time. Record each answer with `owner_answer`.
+- **Questions:** ask them in the chat as "Ask with buttons" says, one at a time. Record each answer with `owner_answer`, with their reason when a rule changes.
 
 Finish with one line: what changed, and the first thing to do. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
 

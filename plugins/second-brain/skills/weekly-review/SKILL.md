@@ -50,6 +50,15 @@ Read the improvement from the plan and how they said they would know. Show what 
 
 **When suggested replies get worse:** if more than a third were changed or not used, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `owner_ask`, `change` with slug `voice/rules` and the full rules as `newText`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
 
+## Decisions, when there is something to settle
+
+`decisions` in `review` holds what is due. Skip this when its lists are empty. Settle at most one principle and one rule in a review, one question at a time.
+
+- **`withoutPrinciple`:** decisions that no principle explains yet. Read them, five at a time. When three or more share a reason, propose one principle in the owner's own words, such as "We protect cash before margin", and name the decisions behind it. After a yes, save it with `memory_save`: path `principles/` plus a short name, kind rule, the principle as `title`, one line `- decisions/...` for each decision in `bodyMd`, and `replaces` owner_said. After a no, save the same with `state` retired, so it is not proposed again. If they say it better, use their words. When the reasons differ, say nothing.
+- **`rulesSetAside`:** rules the owner set aside three times or more since they last settled them. Say how often, and ask whether the rule should change: `owner_ask` with a `topic` that starts with `review_`, and `change` (its `path` as `slug`, its `savedText`, the `newText` those times point to, likely `reasons`), its `sourceMsgId`, and your recommendation. Then `owner_answer` with their pick, and why when it changes. Keeping the rule starts the count again.
+- **`lookAgain`:** the day they set to look at a decision again has come. Say what they decided and why, and ask whether it still holds. Save the answer as a new decision with `replacesPath`, `replaces` owner_said and a later day.
+- **`withoutReason`:** decisions saved without a reason that nobody asked about. For the first, `owner_ask` with `whyOf` and up to three likely reasons, then `owner_answer`. Never guess one.
+
 ## 3. "What took more of your time than it should have?"
 
 If the record shows a repeat, offer it as the first option. Agree one thing only:
@@ -62,7 +71,7 @@ If the last change is being adjusted, that is the one thing. Do not add a second
 
 ## 4. "What must be true by the end of next week?"
 
-Up to three outcomes in all. If some from an earlier review are still open for the same week, show those first and ask only whether to keep, swap or add. Offer candidates from the top of `day_plan`, which already follows the owner's own order, and news that needs a step from them. If `rhythm/about-me` says what they aim for or which work they would rather not take, use it to choose the candidates. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
+Up to three outcomes in all. If some from an earlier review are still open for the same week, show those first and ask only whether to keep, swap or add. Offer candidates from the top of `day_plan`, which already follows the owner's own order, and news that needs a step from them. If a principle in `day_plan` decides between two candidates, recommend that one and name it. If `rhythm/about-me` says what they aim for or which work they would rather not take, use it to choose the candidates. Save each as a `commitment_set` with `owedBy` as `owner` and the end of the last working day as `dueAt`; use the chat id as `targetRef`, or `owner` when it belongs to no chat. If an open promise already covers it, keep that one and do not add a second. Move or close what is overdue, as in the start-day skill.
 
 If they name more than three, ask which three. The rest stay in the list without being chosen.
 
