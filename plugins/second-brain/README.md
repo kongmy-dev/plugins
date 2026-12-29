@@ -15,11 +15,11 @@ What it does: your assistant reads new WhatsApp messages that you chose to sync,
 
 What it sends: when a tool runs, your assistant's provider sees the business data that the tool returns, and sends what it saves back to your second brain server. When it looks up news, it sends only the topics you agreed to its own web search. Nothing goes anywhere else.
 
-To install it, open Set up your AI in the Second Brain app and follow the steps for your assistant.
+To install it, open Setup in the Second Brain app and follow the steps for your assistant.
 
 ## New versions
 
 - **Claude:** they normally arrive by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, choose Check for updates on the marketplace you installed this from, and turn on Sync automatically.
 - **ChatGPT on a computer:** restart the app. If yours has not arrived, open Settings, then Plugins, then Marketplace, and choose Upgrade.
 - **Gemini:** nothing to do. The one skill you add there, `gemini-skill/SKILL.md` in this folder, reads the newest instructions from your second brain each time.
-- **A plugin added from a file:** download the file again from Set up your AI and replace the old one.
+- **A plugin added from a file:** download the file again from Setup and replace the old one.
