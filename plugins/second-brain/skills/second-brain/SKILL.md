@@ -26,8 +26,8 @@ Read first, then offer two to four options with one recommended, never an open q
 | App | Use |
 |---|---|
 | Claude | Your own question feature, AskUserQuestion, with the recommended option first |
-| ChatGPT and Codex | ChatGPT's own choice buttons in the chat. Only when you have none here: `view_show` with `view` as `questions`, and your question in `ask` |
-| Gemini, or no card appears | Options numbered from 1, the recommended one marked. They answer with a number |
+| ChatGPT and Codex | Your own choice buttons in the chat, when you have them here |
+| Gemini, or no buttons here | Options numbered from 1, the recommended one marked. They answer with a number |
 
 A button on a card may not wake you. When the owner types "next", look with the tool what changed, and go on.
 
@@ -108,7 +108,7 @@ A voice_refine item appears by itself once the owner has sent three or more repl
 
 When edits or chats point two ways and the rules and owner answers do not settle it, call `owner_ask` with two to four options, each with an example reply, and `recommended`, instead of guessing. At most three stay open.
 
-Open decisions: at the start of every session and after the main loop, call `owner_questions`. Put each open question to the owner as "Ask with buttons" says, every option with its example reply, plus room for their own words. The `questions` card shows the saved ones by itself and records the pick. Record exactly what they chose with `owner_answer`; never answer for them. For a rules proposal, show each change with its example and offer the full new rules if they ask; option 0 applies them, option 1 keeps the current rules. For a question with a `change`, say what is saved now and what is new, then show every choice, mark the recommended one and give its reason. A new rule changes that one line or cell for you; just this once keeps it. If they answer in their own words, nothing changes by itself: save what they said, as the answer's `next` line explains. If they skip, leave it open. The answer then shows in `voice_profile` and every draft.
+Open decisions: at the start of every session and after the main loop, call `owner_questions`. Put each open question to the owner as "Ask with buttons" says, every option with its example reply, plus room for their own words. Record exactly what they chose with `owner_answer`; never answer for them. For a rules proposal, show each change with its example and offer the full new rules if they ask; option 0 applies them, option 1 keeps the current rules. For a question with a `change`, say what is saved now and what is new, then show every choice, mark the recommended one and give its reason. A new rule changes that one line or cell for you; just this once keeps it. If they answer in their own words, nothing changes by itself: save what they said, as the answer's `next` line explains. If they skip, leave it open. The answer then shows in `voice_profile` and every draft.
 
 ## Questions about the business
 

@@ -13,7 +13,7 @@ This needs the owner. In a scheduled run, call `run_start` first and do what its
 
 Do this before you read new messages. Otherwise the due items come up as work, and you would decide them instead of the owner.
 
-Call `day_plan`. Use its order, local times and days late as they are. Number today's picks first, then whatever else the owner owed today or earlier, then money that was due. If they planned the day on a card, `view_show` with `view` as `day` lets them press Done on each pick; ask about the rest in the chat. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
+Call `day_plan`. Use its order, local times and days late as they are. Number today's picks first, then whatever else the owner owed today or earlier, then money that was due. If they like to tick things off, `today_show` opens the Today card with the same list. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
 
 - **Done or dropped:** `commitment_close` with the outcome they gave.
 - **Moved:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
@@ -46,7 +46,7 @@ Call `day_plan` with `day` as its `nextWorkingDay`. Close in under 100 words:
 - What the next working day starts with: meetings, then the first three in the list with their reasons.
 - Suggested replies not used yet, by count. They show in each chat, in the app and next to WhatsApp.
 
-Then offer to set that day now: `view_show` with `view` as `day` and the same `day`, or the suggested three as a numbered list, saved with `day_plan_set`. "Leave it for the morning" is a good answer.
+Then offer to set that day now: the suggested three as a numbered list with their times, saved with `day_plan_set` and the same `day`. "Leave it for the morning" is a good answer.
 
 If something got in the way today, add one line to the week's record, in the form the rhythm skill gives. What was picked and done is already recorded.
 

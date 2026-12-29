@@ -21,7 +21,7 @@ If `day_plan` is missing, use `commitment_list`, `replies_list`, `owner_question
 
 ## 2. Brief
 
-When the owner is here and the app can show cards, call `today_show`: it draws the daily planning notes beside what to do today, in the next 3 days and later, and they can keep it open. Then say only the first thing to do and why, and go on with step 3. In a scheduled run, or without a card, write the brief yourself.
+When the owner is here and the app can show cards, call `today_show`: it lists what they planned, what to do today and in the next 3 days, to tick off, and they can keep it open. Then say only the first thing to do and why, and go on with step 3. In a scheduled run, or without a card, write the brief yourself.
 
 Under 150 words. Lead with the first thing to do and why. Then only the lines that have something in them, at most five items each, with a count for the rest:
 
@@ -47,7 +47,7 @@ If chats wait to be read, offer to read them now with the main loop from the sec
 
 ## 4. Set the day
 
-Show `view_show` with `view` as `day`. Three are ticked as a suggestion; they change them and press "Set my day". Without a card, number the suggested ones with their times, ask "Set these, or change one?", and save the answer with `day_plan_set`.
+Number the suggested three with their times, ask "Set these, or change one?", and save the answer with `day_plan_set`. When the Today card is open, they can also press "Plan my day" on it.
 
 - A suggested time that clashes with a meeting in their calendar: propose the next free time, and save theirs as `plannedTime`.
 - More than three is a list, not a choice: ask what can wait.
@@ -61,7 +61,7 @@ Then offer to do the first one with them now: draft the reply, the chase or the 
 Offer these after the day is set, one at a time:
 
 - **Suggested replies:** `replies_list` holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_dismiss`.
-- **Questions:** `view_show` with `view` as `questions`, or your own question feature. Record each answer with `owner_answer` unless the card already did.
+- **Questions:** ask them in the chat as "Ask with buttons" says, one at a time. Record each answer with `owner_answer`.
 
 Finish with one line: what changed, and the first thing to do. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
 
