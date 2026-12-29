@@ -56,6 +56,8 @@ Look at both, and offer the one with the stronger evidence. Often it is neither:
 
 **A check-in** to add, move or drop: follow "When the rhythm changes" in the rhythm skill.
 
+**A list of sales**, only when `query_summary` has a `tableIdea`: the messages show that they sell over WhatsApp. Offer it as its `whatToDo` says, and never otherwise.
+
 **A table** for something they keep writing down. Offer it only when all of these are true:
 
 - The same kind of fact, with the same three or more details, appears in at least five entries over two weeks or more. Look through `notes_search`, a few words at a time.
