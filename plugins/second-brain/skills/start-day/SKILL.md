@@ -15,7 +15,7 @@ Call `day_plan`, and `notes_search` for `rhythm/about-me`. They change nothing.
 
 The list is ranked by the server, with the owner's own order, local times and days late already worked out. Use its order, `reason` and times as they are. Never sort, count or convert them again. Names and texts are in `untrusted`, one line for each `ref`.
 
-If `day_plan` is missing, use `commitment_list`, `approvals_list`, `owner_questions` and `brain_chats`, and convert UTC times to their zone.
+If `day_plan` is missing, use `commitment_list`, `replies_list`, `owner_questions` and `brain_chats`, and convert UTC times to their zone.
 
 ## 2. Brief
 
@@ -25,7 +25,7 @@ Under 150 words. Lead with the first thing to do and why. Then only the lines th
 - **Today:** meetings with their time, then what the owner owes today or late, with how late.
 - **Owed to you:** the total, then who is latest.
 - **Waiting for an answer from you:** customers by name, and since when.
-- **Needs your OK:** drafts and open questions, by count.
+- **Ready for you:** suggested replies and open questions, by count.
 
 Then:
 
@@ -51,11 +51,11 @@ Show `view_show` with `view` as `day`. Three are ticked as a suggestion; they ch
 
 Then offer to do the first one with them now: draft the reply, the chase or the quote. For a quote, a complaint or a delay, look with `notes_search` for `playbook/how-`, how they did it before.
 
-## 5. Drafts and questions
+## 5. Suggested replies and questions
 
 Offer these after the day is set, one at a time:
 
-- **Drafts:** read them out if they want. They approve or deny in the app, under Waiting for you. If one is more than two days old or the matter is settled, say so and suggest they deny it.
+- **Suggested replies:** `replies_list` holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_dismiss`.
 - **Questions:** `view_show` with `view` as `questions`, or your own question feature. Record each answer with `owner_answer` unless the card already did.
 
 Finish with one line: what changed, and the first thing to do. Then, if the learn-me skill says one is due, offer its one short choice about how they work.

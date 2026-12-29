@@ -19,7 +19,7 @@ Read these as "Reading the record" in the rhythm skill shows, each for the last 
 - Their own promises: on time, moved, late, dropped, still overdue.
 - Money owed to them now, and who is latest.
 - How many of the outcomes set last week were reached.
-- Drafts: sent without a change, sent after a change, turned down. This shows whether the brain is learning how they write.
+- Suggested replies: used as they were, used after a change, not used. This shows whether the brain is learning how they write.
 - What got in the way more than once, and any schedule that did not run.
 
 Give the number and what it was the week before, if the record has it. If the record is thin, say so. Never fill a gap with a guess.
@@ -32,7 +32,7 @@ If no schedule is saved, do this review anyway, then offer the rhythm skill to s
 
 Read the improvement from the plan and how they said they would know. Show what the numbers say, then ask: keep it, adjust it, or drop it. Settle this before anything new. On the first review there is nothing to judge, so skip it.
 
-**When drafts get worse:** if more than a third were changed or turned down, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `voice_rules_propose`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
+**When suggested replies get worse:** if more than a third were changed or not used, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `voice_rules_propose`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
 
 ## 3. "What took more of your time than it should have?"
 
@@ -73,7 +73,7 @@ Then:
 
 A table that worked for two weeks can get a `watch_set`, so rows that need the owner show up on Today. That counts as the one change for that week.
 
-Promises, approvals, messages and deal stages keep their fixed shape: reminders and approvals depend on it. A table sits beside them and can hold the chat id. If nobody has asked a table anything for four weeks, ask whether to stop filling it.
+Promises, messages and suggested replies keep their fixed shape: reminders depend on it. A table sits beside them and can hold the chat id. If nobody has asked a table anything for four weeks, ask whether to stop filling it.
 
 ## Finish
 

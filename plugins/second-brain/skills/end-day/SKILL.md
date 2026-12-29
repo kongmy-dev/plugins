@@ -17,7 +17,7 @@ Call `day_plan`. Use its order, local times and days late as they are. Number to
 
 - **Done or dropped:** `commitment_close` with the outcome they gave.
 - **Moved:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
-- **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_asked`: it stays open and comes back in three days, when a chase is drafted for the owner's approval. A new date they promised is `commitment_set` with that `dueAt`.
+- **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_asked`: it stays open and comes back in three days, when a chase is suggested in that chat. A new date they promised is `commitment_set` with that `dueAt`.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Leave anything they did not mention as it is, and say it stays overdue. Silence is not a yes.
 
@@ -44,7 +44,7 @@ Call `day_plan` with `day` as its `nextWorkingDay`. Close in under 100 words:
 
 - What was closed, moved and added, by count. Count only what you saw change in this chat.
 - What the next working day starts with: meetings, then the first three in the list with their reasons.
-- Drafts that still wait, by count. They approve or deny them in the app, under Waiting for you.
+- Suggested replies not used yet, by count. They show in each chat, in the app and next to WhatsApp.
 
 Then offer to set that day now: `view_show` with `view` as `day` and the same `day`, or the suggested three as a numbered list, saved with `day_plan_set`. "Leave it for the morning" is a good answer.
 

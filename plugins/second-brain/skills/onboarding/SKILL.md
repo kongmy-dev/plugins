@@ -68,7 +68,7 @@ Menus move. If a name here is not on their screen, ask what they see and do not 
 
 ## Step 1 of 6: connect WhatsApp
 
-If this is their first time, say how it works in four short sentences before the step: a small app on their computer copies messages from the chats they pick, and it only reads. You read those messages and keep facts, promises and money owed. You draft replies and reminders, which wait for them. Nothing is sent by itself.
+If this is their first time, say how it works in four short sentences before the step: a small app on their computer copies messages from the chats they pick, and it only reads. You read those messages and keep facts, promises and money owed. You suggest replies and reminders in the chat they belong to. Nothing is sent by itself: the owner sends it.
 
 Be straight about privacy when they ask, and before they pick chats: the text of picked chats is stored on the second brain server, and their AI provider sees what the tools return. Chats they do not pick stay on their computer.
 
@@ -142,7 +142,7 @@ The first plan is only as good as what was read, so read before you train or pla
 3. Read on without asking until it is empty. The order is worked out for you: customers they reply to whose last messages are about money come first, groups last. With more than about fifteen chats, offer to stop after fifteen, and say how many are left for the hourly run.
 4. Voice notes and pictures without words cannot be read from here. Say how many there are, and ask only about the ones that decide something, such as a payment slip or an order. Save what the owner tells you, or what they show you in this chat, with `media_text_set`, then save the promise or amount in it.
 
-If the item was not a chat to read, finish it and go on. If a draft waits, say so and leave it for the end.
+If the item was not a chat to read, finish it and go on. If you suggested a reply, say so and leave it for the end.
 
 ## Step 4 of 6: teach it how you write
 
@@ -197,7 +197,7 @@ News topics are not part of the setup. The weekly review offers them.
 This is where it pays off: everything still open, in order, and a first day they chose.
 
 1. Call `day_plan`. After their working hours or on a day off, pass `nextWorkingDay` from the answer as `day`.
-2. Clean up before you show it. Look at everything late, at money owed and at quotes gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_close`. Money they asked for but did not get stays open: `commitment_asked`. Change nothing they did not name.
+2. Clean up before you show it. Look at everything late, at money owed and at chats gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_close`. Money they asked for but did not get stays open: `commitment_asked`. Change nothing they did not name.
 3. Say in three lines what is open. When chats are still unread, start with that number, because the total is not complete: "12 chats are not read yet. In the others, RM 1,240 is owed to you." Then how many promises are late, who waits for an answer, and how many pictures or voice notes have no words.
 4. Show `view_show` with `view` as `day` and the same `day`. The three suggested ones are ticked; they change them and press "Set my day". Without a card, number the first six with their reasons, mark the three suggested with their times, and save the answer with `day_plan_set`.
 5. Offer to prepare the first one now: draft the reply, the reminder or the list they need.
@@ -209,7 +209,7 @@ Call `view_show` with `view` as `setup` once more, and end in under 100 words:
 
 - Their first day: what, and when the start of day arrives.
 - What is not finished, by name: chats left to read, voice situations without an example, a schedule they still have to confirm.
-- Drafts that wait, with the `waitingForYou` page, and any open question from `owner_questions`, one at a time.
+- Suggested replies that wait, with the `chats` page, and any open question from `owner_questions`, one at a time.
 - Two things to say: "Start my day" and "What should I do now?"
 
 From tomorrow you sometimes offer one short choice about how they work. The learn-me skill does this, so ask none of it today.
