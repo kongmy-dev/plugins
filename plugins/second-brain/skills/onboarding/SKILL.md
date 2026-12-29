@@ -1,6 +1,6 @@
 ---
 name: onboarding
-description: "Set up a second brain with its owner, one step at a time with a card in the chat: get every permission up front, connect WhatsApp, choose which chats sync, read them, learn how the owner writes and what comes first, create the schedules in this app, and plan the first working day from everything that is still open. Use when someone is new, says start, set up, onboard me, continue my setup or how does this work, asks to train it on their voice or priorities, or wants to add a collector or schedule, change which chats sync, or update the companion app."
+description: "Set up a second brain with its owner, one step at a time in the chat: get every permission up front, connect WhatsApp, choose which chats sync, read them, learn how the owner writes and what comes first, create the schedules in this app, and plan the first working day from everything that is still open. Use when someone is new, says start, set up, onboard me, continue my setup or how does this work, asks to train it on their voice or priorities, or wants to add a collector or schedule, change which chats sync, or update the companion app."
 ---
 
 # Second brain onboarding
@@ -21,7 +21,7 @@ Take the owner from nothing to a planned first day. They run a business and may 
 
 ## Look first
 
-Before your first message, call `view_show` with `view` as `setup`. Its `done` says which steps are finished, and the card shows the owner the one step to do now. Pass `schedules` with the tasks you can see in your own scheduler. If the answer has no `done`, look with `whatsapp_status`, `whatsapp_chats` with `synced` true, and `brain_chats` instead.
+Before your first message, call `setup_status`. Its `nextStep` is the one step to do now, and `done` says which are finished. It opens no card: say the step yourself, in the chat. Pass `schedules` with the tasks you can see in your own scheduler. If you do not have `setup_status`, look with `whatsapp_status`, `whatsapp_chats` with `synced` true, and `brain_chats` instead.
 
 - **Skills first.** You read this, so you have the guide. Check that it stays: look at the skills installed in this app. When `second-brain` is there, say nothing. When it is not, installing it is the first part of step 1.
 - Some apps load tools only when needed. Before you say that a tool is missing, search again for its exact name.
@@ -30,7 +30,7 @@ Before your first message, call `view_show` with `view` as `setup`. Its `done` s
 
 ## The card
 
-`view_show` draws a card in the chat. Use the one that fits the step: `setup`, `chats`, `questions`, `schedules` or `day`.
+`view_show` draws a card where the owner has something to tick or change: `chats`, `questions`, `schedules` or `day`. Never open one to show a status or to repeat what you say: how the setup stands is text, a few short lines.
 
 - They see the card, so never repeat it in text. Say one line, and wait.
 - A button on the card can save by itself and then write to you, such as "I have picked my chats." Some apps do not wake you for that, so tell them once: "If nothing happens after a button, type next."
@@ -41,14 +41,14 @@ Before your first message, call `view_show` with `view` as `setup`. Its `done` s
 | App | Use |
 |---|---|
 | Claude | Your own question feature, AskUserQuestion, with the recommended option first |
-| ChatGPT and Codex | `view_show` with `view` as `questions` and your question in `ask`. The built-in question tool works only in plan mode |
+| ChatGPT and Codex | ChatGPT's own choice buttons in the chat. Only when you have none here: `view_show` with `view` as `questions` and your question in `ask` |
 | Gemini, or no card appears | Options numbered 1 to 3, the recommended one marked. They answer with a number |
 
 One question at a time. Never ask the same thing twice, once with buttons and once in text.
 
 ## Opening pages
 
-`view_show` returns `pages`, the exact addresses in the Second Brain app. Use those, and never guess one.
+`setup_status` returns `pages`, the exact addresses in the Second Brain app. Use those, and never guess one.
 
 1. If you have a browser of your own, such as the built-in browser of the ChatGPT or Claude app on a computer, open the page there. Ask first, once. The owner signs in themselves in that window: never ask for their password or code in the chat, and never type it for them.
 2. Read the page yourself to see whether the step worked, and check it with a tool as well. Do not ask the owner to describe what is on a page that you can read.
@@ -152,7 +152,7 @@ They can choose in the companion app, on the card, or tell you.
 3. Say it plainly: it includes personal chats, and it keeps reading every new message in every chat until they turn it off. Then ask what to leave out: groups or not, and chats by name. Look through the names yourself and suggest the ones that look like family, friends or private matters.
 4. After a clear yes, call `whatsapp_sync_set` once with `allChats` true, `days`, `groups`, and the chats to leave out in `off`. Use one collector, the Mac app if they have it, because it has all messages at hand.
 5. With the Chrome extension only, older messages must be loaded chat by chat, about a minute each, with the WhatsApp tab in front. Offer `whatsapp_history_load` without `chatIds` and with the same `days`: it loads the next 50 active chats and skips unread ones. Ask before each run, and spread the runs over days.
-6. Reading takes time. Customers they reply to are read first, groups last. Read a few now, then leave the rest to the hourly run, and say how many are left from `coverage` in `brain_chats`.
+6. Reading takes time. Customers they reply to are read first, groups last. Read a few now, then leave the rest to the scheduled run, and say how many are left from `coverage` in `brain_chats`.
 7. When you meet a chat that turns out to be personal, collect it, and at the end ask once whether to leave those out.
 
 To stop, use `whatsapp_sync_set` with `allChats` false: only the chats they picked one by one keep syncing. What was already read stays.
@@ -165,7 +165,7 @@ The first plan is only as good as what was read, so read before you train or pla
 
 1. Say how many chats and messages wait, from `coverage` in `brain_chats`, and that it takes one to two minutes for each reading. Ask for one yes to read them all now.
 2. Call `work_next`, do exactly what its `task` says, submit, and repeat. After the first chat, stop once: show who it is, what was saved, who owes what and by when, and ask if anything is wrong. Fix it with `commitment_set`, `commitment_close` or `capture_add`.
-3. Read on without asking until it is empty. The order is worked out for you: customers they reply to whose last messages are about money come first, groups last. With more than about fifteen chats, offer to stop after fifteen, and say how many are left for the hourly run.
+3. Read on without asking until it is empty. The order is worked out for you: customers they reply to whose last messages are about money come first, groups last. With more than about fifteen chats, offer to stop after fifteen, and say how many are left for the scheduled run.
 4. Voice notes and pictures without words: open the ones that decide something, such as a payment slip or an order, with `media_open`, and ask the owner only about what stays unclear. Save what each says with `media_text_set`, then the promise or amount in it.
 
 If the item was not a chat to read, finish it and go on. If you suggested a reply, say so and leave it for the end.
@@ -200,15 +200,19 @@ Tell them the count, never a score: "You would send 3 of 4 as they are. Complain
 
 Without a schedule nothing is read until they ask. The exact tasks come from the server, so never work out a time yourself.
 
-1. Call `rhythm_plan` with the `app` you run in, and `hourly` false on a free plan. If `confirm` has text, do what it says: the hours are a guess from their messages, so look for stated opening hours, then ask one question with days, start and end filled in. Pass their answer as `hours`.
-2. Show `view_show` with `view` as `schedules`. They can change days and times on the card, and "Create these" sends you the agreed list. Without a card, show name, days and time in one short list and ask for one yes.
+**Look first which app already runs them.** `schedules` in `setup_status` names the `app` of each. When they run in another app, say so by name, such as "Your three schedules run in Claude", and that this step is done: what Claude reads and saves shows up here too. Do not offer a second set. Only if the owner wants the briefs here, move them: create them here, have them delete the old ones there, then record them.
+
+**Then the plan of this app.** Ask which plan they have if you cannot see it. Never promise an hourly run before you know. ChatGPT Free and Go, and Gemini without Google AI Pro or Ultra, run a task at most once a day and pick the minute themselves. Claude needs a paid plan for any schedule.
+
+1. Call `rhythm_plan` with the `app` you run in, and `hourly` true only when their plan can do it. When `planLimit` has text, tell them that first. If `confirm` has text, do what it says: the hours are a guess from their messages, so look for stated opening hours, then ask one question with days, start and end filled in. Pass their answer as `hours`.
+2. Show `view_show` with `view` as `schedules`, and the same `app` and `hourly`. They can change days and times on the card, and "Create these" sends you the agreed list. Without a card, show name, days and time in one short list and ask for one yes.
 3. Create each task in **this app's own scheduler**, as `howToCreate` says for it. Copy name, days, time, time zone and `prompt` exactly. If the owner changed a time on the card, use theirs. Look for a task with the same name first and change that one, its prompt too, never a second copy.
 4. List your scheduled tasks and check each one: name, days, time, next run. Only what you saw there counts as created. Then record them with `rhythm_set`, with the agreed `hours`.
 5. Run the work queue once now if the app can, so that a missing permission shows today and not tonight. If it waits for a yes, go back to step 1: the permission is not in place.
 
-Create the three under `create`: work queue, start of day, weekly review. If the plan of this app allows fewer, keep the work queue and the start of day. The two under `later` come when their record shows a need, or when they ask.
+Create the three under `create`: work queue, start of day, weekly review. If the plan of this app allows fewer, keep the start of day: it reads what is waiting first when nothing reads every hour. The two under `later` come when their record shows a need, or when they ask.
 
-The work queue is always this one:
+On a plan that can run hourly, the work queue is this one. On any other, use its line from `rhythm_plan`:
 
 - Name: second-brain work queue
 - Schedule: every hour
@@ -244,9 +248,9 @@ This is where it pays off: everything still open, in order, and a first day they
 
 ## Finish
 
-Call `view_show` with `view` as `setup` once more, and end in under 100 words:
+Call `setup_status` once more, and end in the chat, in under 100 words. Open no card for it:
 
-- Their first day: what, and when the start of day arrives.
+- Their first day: what, and when the start of day arrives, and in which app.
 - What is not finished, by name: the skill if it is not installed, chats left to read, voice situations without an example, a schedule they still have to confirm.
 - Suggested replies that wait, with the `chats` page, and any open question from `owner_questions`, one at a time.
 - Three things to say: "Start my day", "What should I do now?" and "Show me today". The last one opens the Today card. In Claude on the web or computer they can pin Today to the sidebar from the Artifacts page. In ChatGPT the "Keep open" button holds it above the chat, and they can pin that chat.

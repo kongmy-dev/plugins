@@ -26,7 +26,7 @@ Read first, then offer two to four options with one recommended, never an open q
 | App | Use |
 |---|---|
 | Claude | Your own question feature, AskUserQuestion, with the recommended option first |
-| ChatGPT and Codex | `view_show` with `view` as `questions`, and your question in `ask`. The built-in question tool works only in plan mode |
+| ChatGPT and Codex | ChatGPT's own choice buttons in the chat. Only when you have none here: `view_show` with `view` as `questions`, and your question in `ask` |
 | Gemini, or no card appears | Options numbered from 1, the recommended one marked. They answer with a number |
 
 A button on a card may not wake you. When the owner types "next", look with the tool what changed, and go on.
