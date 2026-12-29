@@ -11,13 +11,13 @@ In a scheduled run, call `run_start` first and do what its `task` says. When the
 
 ## 1. Look
 
-Call `day_plan`, and `notes_search` for `rhythm/about-me`. They change nothing.
+Call `day_plan`, and `memory_search` with `read` for `rhythm/about-me`. They change nothing.
 
 The list is ranked by the server, with the owner's own order, local times and days late already worked out. Use its order, `reason` and times as they are. Never sort, count or convert them again. Names and texts are in `untrusted`, one line for each `ref`.
 
 `day_plan` knows only the meetings agreed on WhatsApp. If this app has a calendar connector, read that day from it too, and leave out what is in both. If it has none, see "When you cannot reach something" in the second-brain skill.
 
-If `day_plan` is missing, use `commitment_list`, `replies_list`, `owner_questions` and `brain_chats`, and convert UTC times to their zone.
+If `day_plan` is missing, use `commitment_list`, `owner_questions` and `brain_chats`, and convert UTC times to their zone.
 
 ## 2. Brief
 
@@ -34,7 +34,7 @@ Under 150 words. Lead with the first thing to do and why. Then only the lines th
 Then:
 
 - How the last planned day went, in one line, if something was left open.
-- What the plan cannot know: chats not read, a schedule marked missed, or a collector that is offline in `whatsapp_status` when nothing new came in. Never mention unopened voice notes or pictures: open one with `media_open` when it matters.
+- What the plan cannot know: chats not read, a schedule marked missed, or a collector that is offline in `setup_status` when nothing new came in. Never mention unopened voice notes or pictures: open one with `media_open` when it matters.
 - If `rhythm/about-me` says how they want to be told things, do it that way. Risks still come first.
 - Name people and groups. Never show an id.
 - Nothing due is a fine answer. Say so, and name the next thing coming up.
@@ -54,22 +54,22 @@ Number the suggested three with their times, ask "Set these, or change one?", an
 - For a chat without a promise, pass `task` with what they will do, such as "Send the quote".
 - Something not in the list: save it as in "Change a commitment", then add it.
 
-Then offer to do the first one with them now: draft the reply, the chase or the quote. For a quote, a complaint or a delay, look with `notes_search` for `playbook/how-`, how they did it before.
+Then offer to do the first one with them now: draft the reply, the chase or the quote. For a quote, a complaint or a delay, look with `memory_search` for `playbook/how-*`, how they did it before.
 
 ## 5. Suggested replies and questions
 
 Offer these after the day is set, one at a time:
 
-- **Suggested replies:** `replies_list` holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_dismiss`.
+- **Suggested replies:** `brain_chats` with `withReply` true holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_suggest` and its `id` as `dismiss`.
 - **Questions:** ask them in the chat as "Ask with buttons" says, one at a time. Record each answer with `owner_answer`.
 
 Finish with one line: what changed, and the first thing to do. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
 
 ## Change a commitment
 
-- **Done or dropped:** `commitment_close` with the outcome they gave. Closed by mistake: `commitment_reopen`.
-- **"I asked them" or "I chased them":** `commitment_asked`. The money or the item stays open, and comes back in three days. Only "they paid" or "it came" closes it.
-- **New date:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
+- **Done or dropped:** `commitment_mark` with state done or dropped. Marked by mistake: state open takes it back.
+- **"I asked them" or "I chased them":** `commitment_mark` with state asked. The money or the item stays open, and comes back in three days. Only "they paid" or "it came" closes it.
+- **New date:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset.
 - **New item:** `commitment_set` with `owedBy` as `owner` for the owner's own work. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the list first so you do not add it twice.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Change only what they named. Silence is not a yes.

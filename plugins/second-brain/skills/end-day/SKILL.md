@@ -15,9 +15,9 @@ Do this before you read new messages. Otherwise the due items come up as work, a
 
 Call `day_plan`. Use its order, local times and days late as they are. Number today's picks first, then whatever else the owner owed today or earlier, then money that was due. If they like to tick things off, `today_show` opens the Today card with the same list. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
 
-- **Done or dropped:** `commitment_close` with the outcome they gave.
-- **Moved:** `commitment_set` with the same `id`, `targetRef`, `instruction` and `slaMinutes` as listed, and the new `dueAt` with its offset. Leaving out `slaMinutes` clears it.
-- **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_asked`: it stays open and comes back in three days, when a chase is suggested in that chat. A new date they promised is `commitment_set` with that `dueAt`.
+- **Done or dropped:** `commitment_mark` with state done or dropped, as they said.
+- **Moved:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset.
+- **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_mark` with state asked: it stays open and comes back in three days, when a chase is suggested in that chat. A new date they promised is `commitment_set` with that `dueAt`.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Leave anything they did not mention as it is, and say it stays overdue. Silence is not a yes.
 
@@ -28,7 +28,7 @@ If nothing is due, say so and go on.
 Ask one question: did they promise anything, or were they promised anything, today that is not in WhatsApp, such as in a call or a meeting?
 
 - **A promise:** `commitment_set` with `owedBy` as `owner` for the owner's own. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the full list first so you do not add it twice.
-- **A fact worth keeping,** such as a price or a rule: look with `notes_search`, then save it with `capture_add`. Keep what is still true in a note you update. If it differs from what is saved, ask whether it is a new rule or just this once, and change the saved line only for a new rule, with `replaces` set to `owner_said`.
+- **A fact worth keeping,** such as a price or a rule: look with `memory_search`, then save it with `memory_save`. Keep what is still true in one you update. A choice they made today, such as a new supplier or a changed price, is kind decision, with the reason they gave. If it differs from what is saved, ask whether it is a new rule or just this once, and change the saved line only for a new rule, with `replaces` set to `owner_said`.
 
 ## 3. Read the day's messages
 

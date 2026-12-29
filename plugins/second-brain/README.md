@@ -11,7 +11,7 @@ What it holds:
 - A skill, `learn-me`, that gets to know how you work a little at a time. It reads your record first, then offers three ways with a recommendation, three times a week at most. After a job is done it writes down how you did it. Say “What do you know about me?” or “Stop asking” at any time.
 - The connector address of the server you downloaded it from. You sign in there with your own email and code; no password or key is in this file.
 
-What it does: your assistant reads new WhatsApp messages that you chose to sync, saves notes and promises, chases what is due and drafts replies. It flags exposed passwords, signs of a break-in, payment fraud and business risks, and once a week looks up outside news on topics you choose. It cannot send messages. Suggested replies show in the chat they belong to, and you send them yourself.
+What it does: your assistant reads new WhatsApp messages that you chose to sync, saves facts, rules, decisions with their reason and promises, chases what is due and drafts replies. It flags exposed passwords, signs of a break-in, payment fraud and business risks, and once a week looks up outside news on topics you choose. It cannot send messages. Suggested replies show in the chat they belong to, and you send them yourself.
 
 What it sends: when a tool runs, your assistant's provider sees the business data that the tool returns, and sends what it saves back to your second brain server. When it looks up news, it sends only the topics you agreed to its own web search. Nothing goes anywhere else.
 

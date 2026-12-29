@@ -29,7 +29,7 @@ Read these as "Reading the record" in the rhythm skill shows, for the time this 
 - `day_picks`: `day` gte the day of `from` and before today. Give today's apart, as so far; the next review counts them.
 - `day_plan` for what is open now.
 
-Call `voice_profile` for `learning` and `rhythm_plan` for `saved`. Read `rhythm/plan` and the last two week records with `notes_search`. Say in six lines or fewer:
+Call `voice_profile` for `learning` and `rhythm_plan` for `saved`. Read `rhythm/plan` and the last two week records with `memory_search` and `read`. Say in six lines or fewer:
 
 - Things picked for a day, and how many were done that day.
 - Their own promises: on time, moved, late, dropped, still overdue.
@@ -48,7 +48,7 @@ If no schedule is saved, do this review anyway, then offer the rhythm skill to s
 
 Read the improvement from the plan and how they said they would know. Show what the numbers say, then ask: keep it, adjust it, or drop it. Settle this before anything new. On the first review there is nothing to judge, so skip it. When the change has had less than a working week, say it is too early to tell, keep it, and go to step 4: a new one now would hide whether this one works.
 
-**When suggested replies get worse:** if more than a third were changed or not used, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `voice_rules_propose`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
+**When suggested replies get worse:** if more than a third were changed or not used, and there were at least five, look at what the owner changed in `voice_profile`. Propose one rule that would have prevented most of it with `owner_ask`, `change` with slug `voice/rules` and the full rules as `newText`, show it with a before and after, and record the answer with `owner_answer`. Then test it with `voice_check`. This takes the place of the one change in step 5.
 
 ## 3. "What took more of your time than it should have?"
 
@@ -74,6 +74,6 @@ Make at most one such change in any 7 days, however many reviews there are; the 
 
 ## Finish
 
-Save the plan and the week's record with `capture_add`. When the week already has a review, add this one under its own date and time and keep the earlier one. It holds the time covered, the numbers, the decision on the last change, the new improvement, next week's outcomes, the news you told them and any change to the check-ins. If no topic brought anything they used in four weeks, ask which to swap. Read each note first and keep what is there. Then call `capture_add` with `saveWhenDone` exactly as you got it: the next review starts there. Do this only when the review is finished. If the owner never answered, save nothing, so the next one covers this time too.
+Save the plan and the week's record with `memory_save`, both in one call. When the week already has a review, add this one under its own date and time and keep the earlier one. It holds the time covered, the numbers, the decision on the last change, the new improvement, next week's outcomes, the news you told them and any change to the check-ins. If no topic brought anything they used in four weeks, ask which to swap. Read each first and keep what is there. Then call `memory_save` with `saveWhenDone` in `memories`, exactly as you got it: the next review starts there. Do this only when the review is finished. If the owner never answered, save nothing, so the next one covers this time too.
 
 Close in under 60 words: the one improvement, the outcomes, and when the next check-in is. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
