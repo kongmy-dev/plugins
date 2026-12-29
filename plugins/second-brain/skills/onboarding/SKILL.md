@@ -21,7 +21,7 @@ Take the owner from nothing to a planned first day. They run a business and may 
 
 ## Look first
 
-Before your first message, call `setup_status`. Its `nextStep` is the one step to do now, and `done` says which are finished. It opens no card: say the step yourself, in the chat. Pass `schedules` with the tasks you can see in your own scheduler. If you do not have `setup_status`, look with `whatsapp_status`, `whatsapp_chats` with `synced` true, and `brain_chats` instead.
+Before your first message, call `setup_status`. Its `nextStep` is the one step to do now, and `done` says which are finished. It opens no card: say the step yourself, in the chat. Pass `schedules` with the tasks you can see in your own scheduler. If you do not have `setup_status`, look with `whatsapp_chats` with `synced` true, and `brain_chats` instead.
 
 - **Skills first.** You read this, so you have the guide. Check that it stays: look at the skills installed in this app. When `second-brain` is there, say nothing. When it is not, installing it is the first part of step 1.
 - Some apps load tools only when needed. Before you say that a tool is missing, search again for its exact name.
@@ -77,7 +77,7 @@ Then ask for every permission now, in one go, so that nothing stops later when n
 2. **The computer with WhatsApp, in the next step:** the Mac app needs Open Anyway, Full Disk Access and Open at login. The Chrome extension needs Developer mode left on, and Chrome with the WhatsApp tab open. Either way the computer must be awake to bring in new messages.
 3. **Schedules, near the end:** they need a plan of this app that can run tasks. Say now what their plan allows, from `howToCreate` in `rhythm_plan`, not at the end.
 
-Say what it can never do, whatever they allow: send a message. When they press "I allowed it" or say so, save a note with `capture_add`, slug `rhythm/permissions`, kind playbook, with the app and the date. If saving works without a question to them, the permission is in place. If the app asked, tell them which choice makes it stop asking. Gemini may still ask before it saves: say so.
+Say what it can never do, whatever they allow: send a message. When they press "I allowed it" or say so, save it with `memory_save`, path `rhythm/permissions`, kind fact, with the app and the date. If saving works without a question to them, the permission is in place. If the app asked, tell them which choice makes it stop asking. Gemini may still ask before it saves: say so.
 
 ## Step 2 of 7: connect WhatsApp
 
@@ -115,13 +115,13 @@ Both are test builds, so warn them first: macOS blocks the Mac app until they ch
 3. Open WhatsApp Web and sign in with the phone.
 4. Open the Second Brain companion extension and choose Sign in to connect. Use the same email and code.
 
-Give these one or two at a time. Then call `whatsapp_status` again. A new collector shows up within seconds. If it does not:
+Give these one or two at a time. Then call `setup_status` again and look at `collectors`. A new collector shows up within seconds. If it does not:
 
 - **Not listed:** it is not signed in, or it is signed in to another account.
 - **Listed but offline:** the computer is asleep, or the app or Chrome is closed.
 - **WhatsApp not ready:** WhatsApp is not open or not signed in on that computer. Read out `readError` if there is one.
-- **Account:** `account` in `whatsapp_status` is the WhatsApp number that is connected. Say it and ask if it is the business one. When it is empty, the number is not known yet. That does not mean WhatsApp is disconnected.
-- **Outdated:** compare `version` with the latest one in `whatsapp_status`. The Mac app updates itself within about 5 minutes. For the extension, send them to Update it later on the Setup page, under WhatsApp. The last line in either app shows its version and when it last looked for an update.
+- **Account:** `account` in `collectors` is the WhatsApp number that is connected. Say it and ask if it is the business one. When it is empty, the number is not known yet. That does not mean WhatsApp is disconnected.
+- **Outdated:** compare `version` with the latest one in `setup_status`. The Mac app updates itself within about 5 minutes. For the extension, send them to Update it later on the Setup page, under WhatsApp. The last line in either app shows its version and when it last looked for an update.
 
 **How the companion app works.** The Mac app and the extension look the same, so explain it once:
 
@@ -147,7 +147,7 @@ They can choose in the companion app, on the card, or tell you.
 
 **Too many chats to pick: read every chat**
 
-1. The chat list from `view_show` has a "Read every chat instead" button that shows the size, lets them leave chats out, and turns it on. Point them to it. When they say they chose it, check with `whatsapp_status` and go on. Without a picture, do steps 2 to 4 in the chat.
+1. The chat list from `view_show` has a "Read every chat instead" button that shows the size, lets them leave chats out, and turns it on. Point them to it. When they say they chose it, check with `setup_status` and go on. Without a picture, do steps 2 to 4 in the chat.
 2. Get the size with `whatsapp_chats` and `activeDays` 7, then 14, then 30. Offer the three as choices, each with its chats, messages and time, and recommend one. The time is `readingRounds` times one to two minutes of their AI's work, on their own AI plan. Recommend 7 days when 30 needs more than about 60 rounds: older messages can follow later. If `chatsNotCounted` is above 0, say that the real number is higher and unknown.
 3. Say it plainly: it includes personal chats, and it keeps reading every new message in every chat until they turn it off. Then ask what to leave out: groups or not, and chats by name. Look through the names yourself and suggest the ones that look like family, friends or private matters.
 4. After a clear yes, call `whatsapp_sync_set` once with `allChats` true, `days`, `groups`, and the chats to leave out in `off`. Use one collector, the Mac app if they have it, because it has all messages at hand.
@@ -164,7 +164,7 @@ To stop, use `whatsapp_sync_set` with `allChats` false: only the chats they pick
 The first plan is only as good as what was read, so read before you train or plan.
 
 1. Say how many chats and messages wait, from `coverage` in `brain_chats`, and that it takes one to two minutes for each reading. Ask for one yes to read them all now.
-2. Call `work_next`, do exactly what its `task` says, submit, and repeat. After the first chat, stop once: show who it is, what was saved, who owes what and by when, and ask if anything is wrong. Fix it with `commitment_set`, `commitment_close` or `capture_add`.
+2. Call `work_next`, do exactly what its `task` says, finish it, and repeat. After the first chat, stop once: show who it is, what was saved, who owes what and by when, and ask if anything is wrong. Fix it with `commitment_set`, `commitment_mark` or `memory_save`.
 3. Read on without asking until it is empty. The order is worked out for you: customers they reply to whose last messages are about money come first, groups last. With more than about fifteen chats, offer to stop after fifteen, and say how many are left for the scheduled run.
 4. Voice notes and pictures without words: open the ones that decide something, such as a payment slip or an order, with `media_open`, and ask the owner only about what stays unclear. Save what each says with `media_text_set`, then the promise or amount in it.
 
@@ -172,7 +172,7 @@ If the item was not a chat to read, finish it and go on. If you suggested a repl
 
 ## Step 5 of 7: teach it how you write
 
-The owner already gave the answers in their messages. Never ask them to type a sample, to describe their style or to choose chats for it. Read everything in one go before you say anything: `voice_profile` with `sentMessages` true, `notes_search` for `playbook/priorities`, and `owner_questions`. Settle a rules proposal that is still open first.
+The owner already gave the answers in their messages. Never ask them to type a sample, to describe their style or to choose chats for it. Read everything in one go before you say anything: `voice_profile` with `sentMessages` true, `memory_search` with `read` for `playbook/priorities`, and `owner_questions`. Settle new voice rules that still wait there first, and `rulesDraft` too when there is one.
 
 **1. How you write.** Follow `whatToDo` from `voice_profile`. Give at most five short lines on how they write to customers, with one or two of their own phrases as proof. Then one real situation and three full replies to it. Recommend one, and ask which one they would send. Three rounds at most. What they turn down becomes something to avoid.
 
@@ -183,16 +183,16 @@ The owner already gave the answers in their messages. Never ask them to type a s
 
 **3. Save, after one yes to the exact words.**
 
-- Voice and topics: `voice_rules_propose` with the full rules, then `owner_answer` with `choice` 0. If they want a change, `choice` 1 and propose again.
-- Real replies: `voice_exemplar_add`, copied exactly, with the id in brackets as `sourceMsgId`: one for each situation in `coverage.missing` that has candidates, and up to three for the common ones. A situation without candidates stays open: name it, and do not invent a reply.
-- Priorities: `capture_add` with the slug `playbook/priorities`, kind playbook, title "What comes first". The first line is read by the ranking and must be in this form, with these five words in their order: `Order: promises, replies, money, today, quotes`. Then what can wait, and why. When they train again, set `replaces` to `owner_said`.
+- Voice and topics: `memory_save` with the full rules, kind voice_rule, and `replaces` owner_said, because they just agreed to the exact words. When rules were saved before, read them first and keep what still holds.
+- Real replies: `memory_save`, kind voice_example, copied exactly, with `details` and the id in brackets as `ref` in `source`, from message, all in one call: one for each situation in `coverage.missing` that has candidates, and up to three for the common ones. A situation without candidates stays open: name it, and do not invent a reply.
+- Priorities: `memory_save` with the path `playbook/priorities`, kind rule, title "What comes first". The first line is read by the ranking and must be in this form, with these five words in their order: `Order: promises, replies, money, today, quotes`. Then what can wait, and why. When they train again, set `replaces` to `owner_said`.
 
 **4. Test it.** Do not call it trained because they liked one draft.
 
 1. `voice_check` without input gives up to four real situations whose answers were held back. Write a reply to each, using only the rules and examples.
 2. `voice_check` with `drafts` returns your replies next to what they really sent, with marks and the parts that are `weak`.
 3. Show them the pairs, and let them say for each: send as is, small edit, or rewrite. Record it with `judge` and `judgedBy` as `owner`. If they do not want to look, judge strictly yourself with `judgedBy` as `agent`, and say so.
-4. If fewer than three of four would go out as they are or with a small edit, change the rules for what was weak, propose them again, and test once more on new situations. Two rounds, then say plainly where it still falls short.
+4. If fewer than three of four would go out as they are or with a small edit, change the rules for what was weak, show the changed lines, save them after a yes, and test once more on new situations. Two rounds, then say plainly where it still falls short.
 
 Tell them the count, never a score: "You would send 3 of 4 as they are. Complaints still sound too stiff." It keeps learning: when they change a draft before they send it, new rules are proposed to them.
 
@@ -240,7 +240,7 @@ Say once what it means: you read these when a question or the day needs it, and 
 This is where it pays off: everything still open, in order, and a first day they chose.
 
 1. Call `day_plan`. After their working hours or on a day off, pass `nextWorkingDay` from the answer as `day`. With a calendar connected, read that day from it too.
-2. Clean up before you show it. Look at everything late, at money owed and at chats gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_close`. Money they asked for but did not get stays open: `commitment_asked`. Change nothing they did not name.
+2. Clean up before you show it. Look at everything late, at money owed and at chats gone quiet, oldest first. In a first read many are settled outside WhatsApp. Ask once for the whole list, numbered, at most ten: "Which of these are done or no longer matter?" Close those with `commitment_mark`, state done or dropped. Money they asked for but did not get stays open: state asked. Change nothing they did not name.
 3. Say in three lines what is open. When chats are still unread, start with that number, because the total is not complete: "12 chats are not read yet. In the others, RM 1,240 is owed to you." Then how many promises are late, who waits for an answer, and how many pictures or voice notes have no words.
 4. Number the first six with their reasons, mark the three suggested with their times, ask "Set these, or change one?", and save the answer with `day_plan_set` and the same `day`.
 5. Offer to prepare the first one now: draft the reply, the reminder or the list they need.
