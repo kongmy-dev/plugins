@@ -19,6 +19,7 @@ To install it, open Set up your AI in the Second Brain app and follow the steps 
 
 ## New versions
 
-- **Claude:** they normally arrive by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, and sync the marketplace you installed this from.
+- **Claude:** they normally arrive by themselves; start a new chat to use one. If yours has not arrived, open Customize, then Plugins, choose Check for updates on the marketplace you installed this from, and turn on Sync automatically.
 - **ChatGPT on a computer:** restart the app. If yours has not arrived, open Settings, then Plugins, then Marketplace, and choose Upgrade.
-- **Gemini, and any plugin added from a file:** download the file again from Set up your AI and replace the old one.
+- **Gemini:** nothing to do. The one skill you add there reads the newest instructions from your second brain each time.
+- **A plugin added from a file:** download the file again from Set up your AI and replace the old one.

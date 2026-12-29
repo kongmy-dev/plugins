@@ -207,6 +207,10 @@ An empty run changes nothing and leaves no trace in the activity trail. If your 
 
 A scheduled run stalls when a tool waits for approval. Tell the owner to allow the second-brain tools for this task if their app asks each time.
 
+## When a skill named here is missing
+
+Read it with `skill_read` and its name, such as `start-day`, and follow what it returns. To install the skills in this app for good, call `skill_read` without a name and do what `install` says.
+
 ## When a tool named here is missing
 
 Some apps list a tool only after you search for it. Search your tools for its exact name, one name per search, before you call it missing.
