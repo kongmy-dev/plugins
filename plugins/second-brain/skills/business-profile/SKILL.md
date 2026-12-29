@@ -76,6 +76,17 @@ The same for every source, a website, a file or a pasted note:
 3. Read one file, save it, add its line to `business/sources`, then take the next. A chat that stops then loses nothing: next time, read `business/sources` and go on with what is not there.
 4. After about ten files, stop and confirm, and say how many are left.
 
+### A Second Brain download
+
+The zip from Setup, Your data. They unzip it, or attach it as it is. Only the `memory` folder comes in, with one exception in point 4: `memory-forgotten` and `memory-versions` are history, and the tables cannot be loaded.
+
+1. Read `manifest.json` first, and say how many memories there are and from which day.
+2. The lines on top of each file give `path`, `kind`, `title` and `reason`. Save with the same four, the text below them as `bodyMd`, and `source` from file with the name of the zip. Facts, rules and decisions start as drafts again, whatever `state` says there, so confirm in groups. Leave out the marks at the end of lines: they are written anew, and a long list may not fit with them.
+3. Take decisions first, then the rest, and `principles/` last: a principle is refused until the owner confirmed the decisions it names. Leave out kind voice_example, which needs its message, and kind chat_summary, which is written again once that chat is read. Say how many you left out.
+4. Two need a detour. `client-owner-answers` is refused at its own path: save it at `playbook/owner-answers`. When a principle names a decision that is not in `memory`, it was replaced later: take that one from `memory-forgotten`, and save it with `state` retired before the principle.
+5. Look for what still waits with `memory_search` and `state` draft without `path`, not only under `business/*`.
+6. If a path already holds something here, compare as with any other source.
+
 ## 4. When two sources disagree
 
 A newer date never wins by itself. The price list of March can be a plan, and the website can be the one that is right.
