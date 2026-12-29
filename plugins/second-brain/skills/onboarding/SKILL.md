@@ -94,7 +94,7 @@ If none is online, ask which computer they use WhatsApp on, and recommend one co
 
 One is enough. Two are fine, because the same message is kept once. A phone alone is not enough: the collector runs on a computer.
 
-They download it from the Connect WhatsApp page: open `connectWhatsApp` from `pages` as in "Opening pages". They sign in there with the same email and code, and pick their computer. That page has the full steps and shows when the collector is online. If `pages` is empty, tell them to open the app where they signed in, then Today, then Connect WhatsApp. Never send them to another site for the file.
+They download it from the Setup page, under WhatsApp: open `connectWhatsApp` from `pages` as in "Opening pages". They sign in there with the same email and code, and pick their computer. That page has the full steps and Today shows when the collector is online. If `pages` is empty, tell them to open the app where they signed in, then Today, then Connect WhatsApp. Never send them to another site for the file.
 
 Both are test builds, so warn them first: macOS blocks the Mac app until they choose Open Anyway, and Chrome needs Developer mode for the extension.
 
@@ -119,7 +119,7 @@ Give these one or two at a time. Then call `whatsapp_status` again. A new collec
 - **Listed but offline:** the computer is asleep, or the app or Chrome is closed.
 - **WhatsApp not ready:** WhatsApp is not open or not signed in on that computer. Read out `readError` if there is one.
 - **Account:** `account` in `whatsapp_status` is the WhatsApp number that is connected. Say it and ask if it is the business one. When it is empty, the number is not known yet. That does not mean WhatsApp is disconnected.
-- **Outdated:** compare `version` with the latest one in `whatsapp_status`. The Mac app updates itself within about 5 minutes. For the extension, send them to Update it later on the Connect WhatsApp page. The last line in either app shows its version and when it last looked for an update.
+- **Outdated:** compare `version` with the latest one in `whatsapp_status`. The Mac app updates itself within about 5 minutes. For the extension, send them to Update it later on the Setup page, under WhatsApp. The last line in either app shows its version and when it last looked for an update.
 
 **How the companion app works.** The Mac app and the extension look the same, so explain it once:
 
