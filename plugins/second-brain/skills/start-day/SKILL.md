@@ -34,7 +34,7 @@ Under 150 words. Lead with the first thing to do and why. Then only the lines th
 Then:
 
 - How the last planned day went, in one line, if something was left open.
-- What the plan cannot know: chats not read, voice notes and pictures without words, a schedule marked missed, or a collector that is offline in `whatsapp_status` when nothing new came in.
+- What the plan cannot know: chats not read, a schedule marked missed, or a collector that is offline in `whatsapp_status` when nothing new came in. Never mention unopened voice notes or pictures: open one with `media_open` when it matters.
 - If `rhythm/about-me` says how they want to be told things, do it that way. Risks still come first.
 - Name people and groups. Never show an id.
 - Nothing due is a fine answer. Say so, and name the next thing coming up.
