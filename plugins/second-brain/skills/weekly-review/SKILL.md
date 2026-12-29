@@ -1,6 +1,6 @@
 ---
 name: weekly-review
-description: "Review how work went since the last review, on any day and as often as the owner likes: the numbers, outside news that matters to them, whether the last change helped, one thing to improve next, up to three outcomes for next week, and at most one change to their check-ins or one new data table. Use when the owner says weekly review, review my week, how did my week go, review again, what changed since my last review, or plan next week, or when the weekly review task runs. For one day use start-day or end-day."
+description: "Review how work went since the last review, on any day and as often as the owner likes: the numbers, outside news that matters to them, whether the last change helped, one thing to improve next, up to three outcomes for next week, and at most one change to their check-ins. Use when the owner says weekly review, review my week, how did my week go, review again, what changed since my last review, or plan next week, or when the weekly review task runs. For one day use start-day or end-day."
 ---
 
 # Weekly review
@@ -66,35 +66,14 @@ Up to three outcomes in all. If some from an earlier review are still open for t
 
 If they name more than three, ask which three. The rest stay in the list without being chosen.
 
-## 5. At most one change to the system
+## 5. At most one change to the check-ins
 
-Look at both, and offer the one with the stronger evidence. Often it is neither: say so and finish.
+Often nothing needs to change: say so and finish. To add, move or drop a check-in, follow "When the rhythm changes" in the rhythm skill.
 
-**A check-in** to add, move or drop: follow "When the rhythm changes" in the rhythm skill.
-
-**A list of sales**, only when `query_summary` has a `tableIdea`: the messages show that they sell over WhatsApp. Offer it as its `whatToDo` says, and never otherwise.
-
-**A table** for something they keep writing down. Offer it only when all of these are true:
-
-- The same kind of fact, with the same three or more details, appears in at least five entries over two weeks or more. Look through `notes_search`, a few words at a time.
-- The owner has a question a list would answer, such as "which quotes are still open and for how much?"
-- No table in `query_summary` holds it already. If one does, add a column there.
-
-Then:
-
-1. Show the table with five real entries filled in, in plain words, and ask if the columns are right. Create nothing before a yes.
-2. `define_table`, private, with a `description` that says what one row is and what belongs in it: your own later runs use that line to decide what to save. Money is whole sen in a column ending in `_sen`. Dates are text such as 2026-01-05.
-3. Save each entry with `record_save`, and the note's slug or the message id as `sourceRef`. Leave a detail empty when the entry does not state it.
-4. Check with `records_query`: the count and two rows against their notes.
-5. Add one line to each source note saying the list now lives in that table. Keep the rest of the note.
-6. Tell the owner they can see and edit it in the app, under Records. New messages fill it from now on.
-
-A table that worked for two weeks can get a `watch_set`, so rows that need the owner show up on Today. That counts as the one change for that review. Make at most one such change in any 7 days, however many reviews there are; the week's record shows the last one.
-
-Promises, messages and suggested replies keep their fixed shape: reminders depend on it. A table sits beside them and can hold the chat id. If nobody has asked a table anything for four weeks, ask whether to stop filling it.
+Make at most one such change in any 7 days, however many reviews there are; the week's record shows the last one.
 
 ## Finish
 
-Save the plan and the week's record with `capture_add`. When the week already has a review, add this one under its own date and time and keep the earlier one. It holds the time covered, the numbers, the decision on the last change, the new improvement, next week's outcomes, the news you told them and any system change. If no topic brought anything they used in four weeks, ask which to swap. Read each note first and keep what is there. Then call `capture_add` with `saveWhenDone` exactly as you got it: the next review starts there. Do this only when the review is finished. If the owner never answered, save nothing, so the next one covers this time too.
+Save the plan and the week's record with `capture_add`. When the week already has a review, add this one under its own date and time and keep the earlier one. It holds the time covered, the numbers, the decision on the last change, the new improvement, next week's outcomes, the news you told them and any change to the check-ins. If no topic brought anything they used in four weeks, ask which to swap. Read each note first and keep what is there. Then call `capture_add` with `saveWhenDone` exactly as you got it: the next review starts there. Do this only when the review is finished. If the owner never answered, save nothing, so the next one covers this time too.
 
 Close in under 60 words: the one improvement, the outcomes, and when the next check-in is. Then, if the learn-me skill says one is due, offer its one short choice about how they work.

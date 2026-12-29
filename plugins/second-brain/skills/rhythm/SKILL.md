@@ -59,7 +59,7 @@ Under a minute. It protects the morning's choice.
 
 ## Reading the record
 
-`records_query` answers these. Use `groupBy` with `aggregates`, set `limit` to 200, and name totals plainly, such as total.
+`history_query` answers these. Use `groupBy` with `aggregates`, set `limit` to 200, and name totals plainly, such as total.
 
 - **How plans went:** table `day_picks` for the period, grouped by `result`. A start of day was kept when that day has picks.
 - **How promises went:** table `promises`, `owed_by` is owner, `kind` is task and `closed_at` in the period, grouped by `outcome` and `moved` with a COUNT. Risks are not promises: run it again with `instruction` like `Risk: %` and take those off. Overdue ones have no `closed_day`, so count them on their own. On time with `moved` 1 means it slipped and was then kept: say it as moved, never as on time.
@@ -83,4 +83,4 @@ The weekly review looks at this and offers at most one change in any 7 days. The
 - Say the evidence in one line, such as "On 4 of the last 10 days something urgent landed after your morning plan. Try one check at 2 pm?"
 - After a yes, change the task in the app, check it, and record it with `rhythm_set`. After a no, note the date in the plan and do not offer the same change again for four weeks.
 - These numbers are starting points. If the owner says one is wrong for them, save their number in the plan and use that.
-- The built-in tables see only synced chats. If they do not match what the owner says, the owner is right.
+- These tables see only synced chats. If they do not match what the owner says, the owner is right.

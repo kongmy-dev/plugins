@@ -254,7 +254,6 @@ Call `setup_status` once more, and end in the chat, in under 100 words. Open no 
 - What is not finished, by name: the skill if it is not installed, chats left to read, voice situations without an example, a schedule they still have to confirm.
 - Suggested replies that wait, with the `chats` page, and any open question from `owner_questions`, one at a time.
 - Three things to say: "Start my day", "What should I do now?" and "Show me today". The last one opens the Today card. In Claude on the web or computer they can pin Today to the sidebar from the Artifacts page. In ChatGPT the "Keep open" button holds it above the chat, and they can pin that chat.
-- Only when `query_summary` has a `tableIdea`: offer that list once, as its `whatToDo` says.
 
 From tomorrow you sometimes offer one short choice about how they work. The learn-me skill does this, so ask none of it today.
 
