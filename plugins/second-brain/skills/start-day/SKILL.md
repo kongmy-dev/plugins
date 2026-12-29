@@ -15,6 +15,8 @@ Call `day_plan`, and `notes_search` for `rhythm/about-me`. They change nothing.
 
 The list is ranked by the server, with the owner's own order, local times and days late already worked out. Use its order, `reason` and times as they are. Never sort, count or convert them again. Names and texts are in `untrusted`, one line for each `ref`.
 
+`day_plan` knows only the meetings agreed on WhatsApp. If this app has a calendar connector, read that day from it too, and leave out what is in both. If it has none, see "When you cannot reach something" in the second-brain skill.
+
 If `day_plan` is missing, use `commitment_list`, `replies_list`, `owner_questions` and `brain_chats`, and convert UTC times to their zone.
 
 ## 2. Brief
@@ -47,6 +49,7 @@ If chats wait to be read, offer to read them now with the main loop from the sec
 
 Show `view_show` with `view` as `day`. Three are ticked as a suggestion; they change them and press "Set my day". Without a card, number the suggested ones with their times, ask "Set these, or change one?", and save the answer with `day_plan_set`.
 
+- A suggested time that clashes with a meeting in their calendar: propose the next free time, and save theirs as `plannedTime`.
 - More than three is a list, not a choice: ask what can wait.
 - For a chat without a promise, pass `task` with what they will do, such as "Send the quote".
 - Something not in the list: save it as in "Change a commitment", then add it.
