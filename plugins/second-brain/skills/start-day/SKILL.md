@@ -27,6 +27,7 @@ Under 150 words. Lead with the first thing to do and why. Then only the lines th
 
 - **Risks:** always first, with the safe next step. Never read out a secret, only what kind it is.
 - **Today:** meetings with their time, then what the owner owes today or late, with how late.
+- **Reminders:** items of the group `reminder`, with the real due date. They are not late.
 - **Owed to you:** the total, then who is latest.
 - **Waiting for an answer from you:** customers by name, and since when.
 - **Ready for you:** suggested replies and open questions, by count.
@@ -69,7 +70,7 @@ Finish with one line: what changed, and the first thing to do. Then, if the lear
 
 - **Done or dropped:** `commitment_mark` with state done or dropped. Marked by mistake: state open takes it back.
 - **"I asked them" or "I chased them":** `commitment_mark` with state asked. The money or the item stays open, and comes back in three days. Only "they paid" or "it came" closes it.
-- **New date:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset.
+- **New date:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset. For one that repeats, leave out `repeats`: only this one moves.
 - **New item:** `commitment_set` with `owedBy` as `owner` for the owner's own work. Use the chat id as `targetRef`, or `owner` when it belongs to no chat. Check the list first so you do not add it twice.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Change only what they named. Silence is not a yes.

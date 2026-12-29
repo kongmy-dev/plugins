@@ -16,7 +16,7 @@ Do this before you read new messages. Otherwise the due items come up as work, a
 Call `day_plan`. Use its order, local times and days late as they are. Number today's picks first, then whatever else the owner owed today or earlier, then money that was due. If they like to tick things off, `today_show` opens the Today card with the same list. Ask once, for the whole list: which are done, which move and to when, and which are no longer needed. Let them answer in a few words, such as "1 and 3 done, 2 Friday".
 
 - **Done or dropped:** `commitment_mark` with state done or dropped, as they said.
-- **Moved:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset.
+- **Moved:** `commitment_set` with the same `id`, `targetRef` and `instruction` as listed, and the new `dueAt` with its offset. For one that repeats, leave out `repeats`: only this one moves.
 - **Something a contact owes:** ask "Did they pay?" or "Did it come?". Yes closes it. "I asked, not yet" is `commitment_mark` with state asked: it stays open and comes back in three days, when a chase is suggested in that chat. A new date they promised is `commitment_set` with that `dueAt`.
 - If they give a day and no time, use 6 pm that day, and say so.
 - Leave anything they did not mention as it is, and say it stays overdue. Silence is not a yes.
