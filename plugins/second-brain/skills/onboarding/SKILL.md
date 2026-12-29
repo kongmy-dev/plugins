@@ -125,7 +125,7 @@ Give these one or two at a time. Then call `whatsapp_status` again. A new collec
 
 - "Syncing" shows what is happening. "Choose chats" asks "Which chats should sync?": "All chats", "Only chats I tick", or "All except chats I tick". "Include groups" and "How far back" sit below.
 - Nothing changes until they press the button at the bottom, such as "Sync 5 chats".
-- In WhatsApp Web, a button shows at the bottom right when they open a chat that syncs: "Suggested reply" when one is ready, otherwise "Chat summary". It opens a panel with a summary of the chat and the reply, with Insert and Dismiss. Insert puts the reply in the message box for them to check and send. It never sends.
+- In WhatsApp Web, a round icon shows at the bottom right when they open a chat that syncs. A gold dot on it means a suggested reply is ready; without the dot it opens the chat summary. It opens a panel with a summary of the chat and the reply, with Insert and Dismiss. Insert puts the reply in the message box for them to check and send. It never sends.
 
 The sign-in lasts 180 days. After that they choose Sign in again.
 
