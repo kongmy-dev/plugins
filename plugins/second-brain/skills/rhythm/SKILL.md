@@ -14,6 +14,7 @@ Use plain words: check-in, start of day, review, this week. Do not bring in proj
 - **Schedules and hours:** on the server. `rhythm_plan` reads them, with when each task last ran and `missed` when one did not. `rhythm_set` records them.
 - **What was chosen each day, and how it went:** table `day_picks`, filled by `day_plan_set` and by closing things. Nobody has to write it down.
 - **The plan:** note `rhythm/plan`, kind playbook. The one improvement being tried, with how they will know it worked and the date to look again, and the news topics to watch.
+- **The last review:** note `rhythm/last-review`, saved only when a review is finished. `rhythm_plan` reads it and gives the time the next one covers under `review`.
 - **The week's record:** note `rhythm/week-` plus the Monday of that week, such as `rhythm/week-2026-01-05`, kind wiki, title "Week of 5 January". Only what the tables cannot know, one line each: `2026-01-06 | in the way: supplier came late`.
 
 Read a note with `notes_search` before you save it with `capture_add`, and keep every line that is there: saving replaces the whole note.
@@ -35,7 +36,7 @@ Do not offer the midday check or the end of day during setup. If they ask for on
 
 ## News to watch
 
-News from outside, such as a new rule, a supplier's price or a change at a platform they sell on. It is looked up once a week, in the weekly review, and never gets its own check-in.
+News from outside, such as a new rule, a supplier's price or a change at a platform they sell on. It is looked up in the weekly review, and never gets its own check-in.
 
 **Choose topics.** Look at what the business sells, buys and depends on with `notes_search`, and propose three topics, each with the decision it could change, such as "e-invoicing rules in Malaysia: when you must switch". They pick up to five, or none. Save the agreed words in the plan as `News topics`.
 
@@ -61,13 +62,13 @@ Under a minute. It protects the morning's choice.
 `records_query` answers these. Use `groupBy` with `aggregates`, set `limit` to 200, and name totals plainly, such as total.
 
 - **How plans went:** table `day_picks` for the period, grouped by `result`. A start of day was kept when that day has picks.
-- **How promises went:** table `promises`, `owed_by` is owner, `kind` is task and `closed_day` in the period, grouped by `outcome` and `moved` with a COUNT. Risks are not promises: run it again with `instruction` like `Risk: %` and take those off. Overdue ones have no `closed_day`, so count them on their own. On time with `moved` 1 means it slipped and was then kept: say it as moved, never as on time.
+- **How promises went:** table `promises`, `owed_by` is owner, `kind` is task and `closed_at` in the period, grouped by `outcome` and `moved` with a COUNT. Risks are not promises: run it again with `instruction` like `Risk: %` and take those off. Overdue ones have no `closed_day`, so count them on their own. On time with `moved` 1 means it slipped and was then kept: say it as moved, never as on time.
 - **Days with same-day work:** `promises`, `owed_by` is owner, `same_day` is 1, `created_time` at least one hour after their start of day, and `created_day` in the last 14 days, grouped by `created_day`. The number of groups is the number of days.
 - **Messages after hours:** table `message_times`, `direction` is sent and `time` after their end, grouped by `day`.
 
 ## When the rhythm changes
 
-The weekly review looks at this once a week and offers at most one change. The owner can change anything at any time. Count from "Reading the record".
+The weekly review looks at this and offers at most one change in any 7 days. The owner can change anything at any time. Count from "Reading the record".
 
 | Change | Offer it when |
 |---|---|
