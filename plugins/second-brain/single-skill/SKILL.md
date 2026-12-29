@@ -17,6 +17,7 @@ This skill is short on purpose. The full guides live on the owner’s own Second
 | `weekly-review` | Review my week, plan next week |
 | `rhythm` | Setting up, moving or stopping schedules and check-ins |
 | `learn-me` | Get to know me, what do you know about me, save how I did this |
+| `business-profile` | Learn my business, here is my website, price list, file or folder, what do you still need to know |
 | `second-brain` | Everything else: new messages, promises, replies, questions about the business, the knowledge exam |
 
 2. Follow the `instructions` it returns for the rest of the chat. When they name another skill, read that one with `skill_read` too. When no guide fits, call `skill_read` without a name to see them all.
