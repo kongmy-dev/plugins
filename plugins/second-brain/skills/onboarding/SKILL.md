@@ -140,7 +140,7 @@ The first plan is only as good as what was read, so read before you train or pla
 1. Say how many chats and messages wait, from `coverage` in `brain_chats`, and that it takes one to two minutes for each reading. Ask for one yes to read them all now.
 2. Call `work_next`, do exactly what its `task` says, submit, and repeat. After the first chat, stop once: show who it is, what was saved, who owes what and by when, and ask if anything is wrong. Fix it with `commitment_set`, `commitment_close` or `capture_add`.
 3. Read on without asking until it is empty. The order is worked out for you: customers they reply to whose last messages are about money come first, groups last. With more than about fifteen chats, offer to stop after fifteen, and say how many are left for the hourly run.
-4. Voice notes and pictures without words cannot be read from here. Say how many there are, and ask only about the ones that decide something, such as a payment slip or an order. Save what the owner tells you, or what they show you in this chat, with `media_text_set`, then save the promise or amount in it.
+4. Voice notes and pictures without words: open the ones that decide something, such as a payment slip or an order, with `media_open`, and ask the owner only about what stays unclear. Save what each says with `media_text_set`, then the promise or amount in it.
 
 If the item was not a chat to read, finish it and go on. If you suggested a reply, say so and leave it for the end.
 
