@@ -56,8 +56,24 @@ Read the improvement from the plan and how they said they would know. Show what 
 
 - **`withoutPrinciple`:** decisions that no principle explains yet. Read them, five at a time. When three or more share a reason, propose one principle in the owner's own words, such as "We protect cash before margin", and name the decisions behind it. After a yes, save it with `memory_save`: path `principles/` plus a short name, kind rule, the principle as `title`, one line `- decisions/...` for each decision in `bodyMd`, and `replaces` owner_said. After a no, save the same with `state` retired, so it is not proposed again. If they say it better, use their words. When the reasons differ, say nothing.
 - **`rulesSetAside`:** rules the owner set aside three times or more since they last settled them. Say how often, and ask whether the rule should change: `owner_ask` with a `topic` that starts with `review_`, and `change` (its `path` as `slug`, its `savedText`, the `newText` those times point to, likely `reasons`), its `sourceMsgId`, and your recommendation. Then `owner_answer` with their pick, and why when it changes. Keeping the rule starts the count again.
-- **`lookAgain`:** the day they set to look at a decision again has come. Say what they decided and why, and ask whether it still holds. Save the answer as a new decision with `replacesPath`, `replaces` owner_said and a later day.
 - **`withoutReason`:** decisions saved without a reason that nobody asked about. For the first, `owner_ask` with `whyOf` and up to three likely reasons, then `owner_answer`. Never guess one.
+
+## What may be wrong in memory, when there is something to show
+
+`memory` in `review` holds up to three things the server found with plain rules, the ones used most in what the owner sends first. `found` is how many there are in all. Skip this when `candidates` is empty, and do not mention it.
+
+1. The server only compares words and dates, so judge first: read the memories in `paths` with `memory_search` and `read`. Something that is no real problem, such as two items that only share a name, needs no discussion. Name those together in one line, say they look fine, and after a yes treat them as step 4 says. Otherwise they take a place in the next review too.
+2. Ask about the rest one at a time: show the lines, say why it came up in one sentence, and recommend the `fix`. `keep` is the memory confirmed last, a hint and not proof of which is right.
+3. Save only after an answer, with `memory_save` and `replaces` owner_said:
+   - **Two values for one thing:** the right line stays in one place and goes out of the other. When both are right, write what sets them apart, such as lunch and dinner.
+   - **Said twice or nearly the same:** keep one. For whole memories, save everything that still holds in the one that stays, with `replacesPath` for the other: that one is retired, not deleted.
+   - **Not confirmed for 90 days and used since:** ask whether these lines still hold, all in one question.
+   - **The day to look again has come:** say what they decided and why, and ask whether it still holds. Save the answer as a new decision with `replacesPath`, the reason they give now and a later day.
+   - **A link to nothing:** point it to the memory that took the place, or take the link out.
+   - **A draft older than 14 days:** show it and ask whether it is right, wrong or can be forgotten.
+4. "It is right as it is": one `memory_save` with every path in `paths` and `replaces` owner_said, and nothing else. It then stays away for 90 days. This also confirms drafts in those memories, so show those lines first. It counts for the whole memory: when `alsoHere` names other findings in it, settle those first.
+
+If they would rather not now, change nothing: it comes back next time. In a scheduled run where nobody answers, list them in one line each and change nothing.
 
 ## 3. "What took more of your time than it should have?"
 
