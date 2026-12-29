@@ -44,7 +44,14 @@ If it does not exist yet, say this once before the first question: "Now and then
 
 ## Pick the topic
 
-Take the earliest group that still has an open topic, and in it the topic with the clearest evidence.
+Once a week, and only at the start of day, a gap in what you know about the business comes first. It counts as one of the three:
+
+- Read `business/gaps` with `memory_search`. Take the first line that is still open, and look in the messages for the answer before you ask.
+- Ask for that one thing, with the likely answers as options, or for the source that has it: "Delivery to Sabah is not saved. Same price, a quote each time, or do you have a list?" Add "Not now".
+- Save the answer as the business-profile skill says, with `source` from owner, take the line out of `business/gaps`, and log it as `2026-01-14 | gap | settled | delivery to Sabah`. After "not now", log it as `not now`, and leave gaps for two weeks.
+- When there is no `business/profile` yet, the question is: "May I write down what your business does from your messages, for you to correct?" After a yes, follow the business-profile skill.
+
+Otherwise take the earliest group that still has an open topic, and in it the topic with the clearest evidence.
 
 | Group | Topic | Question | Look at | Three usual ways | Used in |
 |---|---|---|---|---|---|
@@ -104,7 +111,7 @@ Do not ask about a job again after "Do not save this".
 
 ## What do you know about me?
 
-Read out the settled lines, the `playbook/how-` ones by title, and what `voice_profile` and `playbook/priorities` hold, in under 120 words. Ask what is wrong.
+Read out the settled lines, the `playbook/how-` ones by title, and what `voice_profile` and `playbook/priorities` hold, in under 120 words. Ask what is wrong. For what you know about the business itself, use business-profile.
 
 - **Change it:** save the new pick the same way. For a topic used in messages, use the same key and the same question again, and the new answer takes the place of the old one.
 - **Forget it:** set that line to `never`. For a topic used in messages, record "No fixed way, leave it to me" as the answer, in the same way. For a how-to or anything else that is saved, `memory_save` with its path, `state` retired and `replaces` owner_said: it is never used again. Say that earlier versions stay in the audit trail.

@@ -64,6 +64,8 @@ Offer these after the day is set, one at a time:
 - **Suggested replies:** `brain_chats` with `withReply` true holds them. Read them out if they want. Each one shows in its chat, in the app and next to WhatsApp, and the owner sends it from there. If they want it different, write it again with `reply_suggest`. If they do not want it, or the matter is settled, take it out with `reply_suggest` and its `id` as `dismiss`.
 - **Questions:** ask them in the chat as "Ask with buttons" says, one at a time. Record each answer with `owner_answer`, with their reason when a rule changes.
 
+- **Facts that wait for a yes:** `memory_search` with `path` `business/*` and `state` draft shows prices and rules read from messages, a website or files. Until the owner says yes, no reply uses them. Show one group at most, prices first, and confirm it as part 5 of the business-profile skill says. After "not now", leave them until next week.
+
 Finish with one line: what changed, and the first thing to do. Then, if the learn-me skill says one is due, offer its one short choice about how they work.
 
 ## Change a commitment

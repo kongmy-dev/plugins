@@ -170,6 +170,8 @@ The first plan is only as good as what was read, so read before you train or pla
 
 If the item was not a chat to read, finish it and go on. If you suggested a reply, say so and leave it for the end.
 
+**Then draft their business profile.** Follow part 1 of the business-profile skill: write what they sell, to whom, their prices, people, suppliers and rules from the messages you just read, show it in under 150 words, and let them correct it. If they want to move on, leave it as a draft. It takes one answer, not a form.
+
 ## Step 5 of 7: teach it how you write
 
 The owner already gave the answers in their messages. Never ask them to type a sample, to describe their style or to choose chats for it. Read everything in one go before you say anything: `voice_profile` with `sentMessages` true, `memory_search` with `read` for `playbook/priorities`, and `owner_questions`. Settle new voice rules that still wait there first, and `rulesDraft` too when there is one.
@@ -224,7 +226,11 @@ News topics are not part of the setup. The weekly review offers them.
 
 ## Before the first day: what else your AI should see
 
-WhatsApp is not the whole business. This is one short question, not a step of its own, and nothing waits for it.
+WhatsApp is not the whole business. These are two short questions, not a step of their own, and nothing waits for them.
+
+**What they already have.** Give the open invitation of the business-profile skill once: their website, price lists, any file, a Google Drive folder, old notes. When they share something now, do one round with it, and offer the rest for later. When they have nothing at hand, say that they can share it in any chat, any time.
+
+**What this app can reach:**
 
 1. Look at the tools you have in this app: a calendar, email, files, accounting. A tool you can call counts, a name in a list does not.
 2. Call `connectors_set` with the `app` and what you found as `connected`. It returns `suggest`: what would help this owner and why, from what their chats are about.
@@ -251,7 +257,7 @@ This is where it pays off: everything still open, in order, and a first day they
 Call `setup_status` once more, and end in the chat, in under 100 words. Open no card for it:
 
 - Their first day: what, and when the start of day arrives, and in which app.
-- What is not finished, by name: the skill if it is not installed, chats left to read, voice situations without an example, a schedule they still have to confirm.
+- What is not finished, by name: business facts that still wait for their yes, the skill if it is not installed, chats left to read, voice situations without an example, a schedule they still have to confirm.
 - Suggested replies that wait, with the `chats` page, and any open question from `owner_questions`, one at a time.
 - Three things to say: "Start my day", "What should I do now?" and "Show me today". The last one opens the Today card. In Claude on the web or computer they can pin Today to the sidebar from the Artifacts page. In ChatGPT the "Keep open" button holds it above the chat, and they can pin that chat.
 
