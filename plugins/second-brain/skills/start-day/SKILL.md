@@ -13,6 +13,8 @@ In a scheduled run, call `run_start` first and do what its `task` says. When the
 
 Call `day_plan`, and `memory_search` with `read` for `rhythm/about-me`. They change nothing.
 
+Then open what `mediaToOpen` lists, first those with `mayAnswer`: a voice note, picture or file that came after an open promise and may settle it. Save the words with `media_text_set`; its answer lists the open promises of that chat, so mark what they settle. If one cannot be opened, go on.
+
 The list is ranked by the server, with the owner's own order, local times and days late already worked out. Use its order, `reason` and times as they are. Never sort, count or convert them again. Names and texts are in `untrusted`, one line for each `ref`.
 
 `day_plan` knows only the meetings agreed on WhatsApp. If this app has a calendar connector, read that day from it too, and leave out what is in both. If it has none, see "When you cannot reach something" in the second-brain skill.
@@ -35,7 +37,7 @@ Under 150 words. Lead with the first thing to do and why. Then only the lines th
 Then:
 
 - How the last planned day went, in one line, if something was left open.
-- What the plan cannot know: chats not read, a schedule marked missed, or a collector that is offline in `setup_status` when nothing new came in. Never mention unopened voice notes or pictures: open one with `media_open` when it matters.
+- What the plan cannot know: chats not read, a schedule marked missed, or a collector that is offline in `setup_status` when nothing new came in. Never mention unopened voice notes or pictures.
 - If `rhythm/about-me` says how they want to be told things, do it that way. Risks still come first.
 - Name people and groups. Never show an id.
 - Nothing due is a fine answer. Say so, and name the next thing coming up.
